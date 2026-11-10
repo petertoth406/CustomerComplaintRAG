@@ -70,6 +70,27 @@ class ChromaRepository:
             raise SemanticBackendError(f"A ChromaDB olvasás sikertelen: {error}") from error
         return list(stored.get("ids", []))
 
+    def stored_answer_statuses(self) -> dict[str, str | None]:
+        try:
+            stored = self.collection.get(include=["metadatas"])
+            return {
+                record_id: (metadata or {}).get("answer_status")
+                for record_id, metadata in zip(stored["ids"], stored["metadatas"] or [], strict=True)
+            }
+        except Exception as error:
+            raise SemanticBackendError(f"A ChromaDB válaszstátuszok nem olvashatók: {error}") from error
+
+    def update_answer_statuses(self, records: list[VectorRecord]) -> None:
+        if not records:
+            return
+        try:
+            self.collection.update(
+                ids=[record.record_id for record in records],
+                metadatas=[{"answer_status": record.metadata["answer_status"]} for record in records],
+            )
+        except Exception as error:
+            raise SemanticBackendError(f"A ChromaDB válaszstátuszok nem frissíthetők: {error}") from error
+
     def stored_records_for_page(self, page: str) -> dict[str, VectorRecord]:
         try:
             stored = self.collection.get(
@@ -96,12 +117,16 @@ class ChromaRepository:
                 f"A ChromaDB törlés sikertelen: {error}"
             ) from error
 
-    def search(self, query_embedding: list[float], *, n_results: int) -> list[VectorSearchResult]:
+    def search(
+        self, query_embedding: list[float], *, n_results: int, answered_only: bool = False,
+    ) -> list[VectorSearchResult]:
+        filters = {"where": {"answer_status": "answered"}} if answered_only else {}
         try:
             result = self.collection.query(
                 query_embeddings=[query_embedding],
                 n_results=n_results,
                 include=["documents", "metadatas", "distances"],
+                **filters,
             )
         except Exception as error:
             raise SemanticBackendError(f"A ChromaDB keresés sikertelen: {error}") from error

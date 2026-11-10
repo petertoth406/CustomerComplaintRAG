@@ -1,6 +1,7 @@
 """Storage compatible with the existing output/levelek*/ layout."""
 
 import json
+import re
 import shutil
 from dataclasses import asdict
 from datetime import datetime, timezone
@@ -85,7 +86,15 @@ class FileRepository:
         return DownloadedPage(content=content, content_type=content_type)
 
     def load_documents(self, page: SourcePage) -> list[dict]:
-        return [record.model_dump(mode="json") for record in self._load_document_records(page)]
+        return [record.model_dump(mode="json") for record in self.load_document_records(page)]
+
+    def document_pages(self) -> list[SourcePage]:
+        pages = []
+        for path in self.output_dir.glob("levelek*/documents.jsonl"):
+            match = re.fullmatch(r"levelek([1-9][0-9]*)?", path.parent.name)
+            if match and path.is_file():
+                pages.append(SourcePage(int(match[1]) if match[1] else None))
+        return sorted(pages, key=lambda page: page.page_id or 0)
 
     def load_document_models(self, page: SourcePage) -> list[CanonicalDocument]:
         return [
@@ -93,10 +102,10 @@ class FileRepository:
                 **record.model_dump(exclude={"messages", "answer_status"}),
                 messages=[Message(**message.model_dump()) for message in record.messages],
             )
-            for record in self._load_document_records(page)
+            for record in self.load_document_records(page)
         ]
 
-    def _load_document_records(self, page: SourcePage) -> list[CanonicalDocumentRecord]:
+    def load_document_records(self, page: SourcePage) -> list[CanonicalDocumentRecord]:
         documents_path = self.page_dir(page) / "documents.jsonl"
         documents: list[CanonicalDocumentRecord] = []
         for line_number, line in enumerate(
@@ -171,3 +180,8 @@ class FileRepository:
             content += "\n"
         chunks_path.write_text(content, encoding="utf-8")
         return chunks_path
+
+    def load_chunk_records(self, page: SourcePage, chunk_config_id: str) -> list[ChunkRecord]:
+        path = self.page_dir(page) / "chunks" / f"{chunk_config_id}.jsonl"
+        with path.open(encoding="utf-8") as stream:
+            return [ChunkRecord.model_validate_json(line) for line in stream if line.strip()]

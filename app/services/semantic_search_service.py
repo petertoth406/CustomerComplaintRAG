@@ -79,7 +79,11 @@ class SemanticSearchService:
         documents = self.file_repository.load_documents(page)
         chunks = self.chunking_service.chunk_documents(documents, config)
         self.file_repository.save_chunks(page, config.id, chunks)
-        vector_store = self._get_vector_store(config)
+        vector_store = self.vector_store_for(config)
+        answer_statuses = {
+            document["document_id"]: document["answer_status"] or "no_complaint"
+            for document in documents
+        }
 
         records: list[VectorRecord] = []
         for chunk in chunks:
@@ -95,6 +99,7 @@ class SemanticSearchService:
                 "token_end": chunk.token_end,
                 "token_count": chunk.token_count,
                 "source_url": chunk.source_url,
+                "answer_status": answer_statuses[chunk.document_id],
             }
             if chunk.source_page_id is not None:
                 metadata["page_id"] = chunk.source_page_id
@@ -110,6 +115,23 @@ class SemanticSearchService:
         pending = records if stored is None else [
             record for record in records if stored.get(record.record_id) != record
         ]
+        status_updates = []
+        if stored is not None:
+            to_embed = []
+            for record in pending:
+                previous = stored.get(record.record_id)
+                if (
+                    previous is not None
+                    and previous.document == record.document
+                    and {**previous.metadata, "answer_status": record.metadata["answer_status"]}
+                    == record.metadata
+                ):
+                    status_updates.append(record)
+                else:
+                    to_embed.append(record)
+            pending = to_embed
+        for start in range(0, len(status_updates), EMBEDDING_BATCH_SIZE):
+            vector_store.update_answer_statuses(status_updates[start : start + EMBEDDING_BATCH_SIZE])
         for start in range(0, len(pending), EMBEDDING_BATCH_SIZE):
             batch = pending[start : start + EMBEDDING_BATCH_SIZE]
             embeddings = self.embedding_service.embed(
@@ -148,7 +170,7 @@ class SemanticSearchService:
 
         config = self.chunk_config_registry.get(chunk_config_id)
         query_embedding = self.embedding_service.embed([query_text])[0]
-        results = self._get_vector_store(config).search(
+        results = self.vector_store_for(config).search(
             query_embedding,
             n_results=TOP_RESULTS,
         )
@@ -173,7 +195,7 @@ class SemanticSearchService:
             )
         return hits
 
-    def _get_vector_store(self, config: ChunkConfig) -> ChromaRepository:
+    def vector_store_for(self, config: ChunkConfig) -> ChromaRepository:
         if config.id not in self.vector_stores:
             self.vector_stores[config.id] = ChromaRepository(
                 collection_name=config.collection_name

@@ -7,6 +7,10 @@ from typing import Literal
 ChunkStrategy = Literal["structural", "fixed_token"]
 
 
+def make_chunk_id(document_id: str, config_id: str, chunk_index: int) -> str:
+    return f"{document_id}:{config_id}:{chunk_index:04d}"
+
+
 @dataclass(frozen=True)
 class Chunk:
     chunk_id: str
