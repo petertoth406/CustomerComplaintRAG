@@ -160,6 +160,11 @@ class FileRepository:
                 temporary_path.unlink(missing_ok=True)
         return documents_path
 
+    def invalidate_chunks(self, page: SourcePage) -> None:
+        """Make old indexes unusable after canonical text has been redacted."""
+        for path in (self.page_dir(page) / "chunks").glob("*.jsonl"):
+            path.unlink()
+
     def save_chunks(self, page: SourcePage, chunk_config_id: str, chunks: list[Chunk]) -> Path:
         chunks_dir = self.page_dir(page) / "chunks"
         chunks_dir.mkdir(parents=True, exist_ok=True)
