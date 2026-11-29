@@ -1,0 +1,302 @@
+<main class="stats-page">
+  <header class="stats-hero">
+    <div>
+      <p class="stats-eyebrow">Visszakeresés értékelése</p>
+      <h1>Keresési tesztek</h1>
+      <p>A kérdések találatainak összehasonlítása a chunkolási konfigurációk között.</p>
+    </div>
+  </header>
+
+  <section class="stats-toolbar test-toolbar" aria-label="Tesztfuttatás">
+    <div>
+      <strong
+        >{{ testSet()?.cases?.length ?? 0 }} kérdés /
+        {{ configurations().length }} konfiguráció</strong
+      >
+      <span
+        >Konfigurációnként az első {{ evaluatedTopK() }} chunk között keressük a megadott
+        forrást.</span
+      >
+    </div>
+    <div class="actions">
+      <label class="top-k"
+        >Top k (következő futás)
+        <input
+          type="number"
+          min="1"
+          max="20"
+          step="1"
+          [ngModel]="selectedTopK()"
+          (ngModelChange)="selectedTopK.set($event)"
+          [disabled]="busy()"
+        />
+      </label>
+      <button class="secondary" (click)="load()" [disabled]="loading() || busy()">
+        Kérdések frissítése
+      </button>
+      <button
+        (click)="start()"
+        [disabled]="loading() || busy() || !testSet() || !configurations().length || !validTopK()"
+      >
+        {{ run() ? 'Tesztek újraindítása' : 'Tesztek indítása' }}
+      </button>
+      @if (busy()) {
+        <button class="secondary" (click)="stop()" [disabled]="stopping()">Leállítás</button>
+      }
+      <button class="secondary" (click)="download()" [disabled]="!run() || busy()">
+        Teljes eredmény letöltése (JSON)
+      </button>
+    </div>
+  </section>
+  @if (!validTopK()) {
+    <p class="error" role="alert">A top k értéke 1 és 20 közötti egész szám lehet.</p>
+  }
+
+  @if (loading()) {
+    <p role="status">Kérdések betöltése...</p>
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  @if (run(); as currentRun) {
+    <section class="progress-panel" aria-label="Futás állapota">
+      <div class="progress-heading" role="status" aria-live="polite">
+        <strong>
+          @switch (currentRun.status) {
+            @case ('running') {
+              {{ stopping() ? 'Leállítás az aktuális keresés után' : 'Keresés folyamatban' }}
+            }
+            @case ('completed') {
+              A futás befejeződött
+            }
+            @case ('stopped') {
+              A futás leállítva, részleges eredmények
+            }
+          }
+        </strong>
+        <span>{{ completed() }} / {{ total() }} keresés kész</span>
+      </div>
+      <progress [value]="completed()" [max]="total()" aria-label="Elkészült keresések"></progress>
+      @if (activeRequest()) {
+        <p>{{ activeRequest() }}</p>
+      }
+      @if (!busy()) {
+        <p>
+          Az eredményeket egyben letöltheted. Új futás indításakor a korábbi eredmények
+          lecserélődnek.
+        </p>
+      }
+    </section>
+
+    <div class="summary-grid">
+      @for (summary of summaries(); track summary.chunk_config_id) {
+        <section class="summary-card">
+          <h2>{{ summary.chunk_config_id }}</h2>
+          <dl>
+            <div>
+              <dt>Kiinduló forrás</dt>
+              <dd>{{ summary.source_hits }} / {{ summary.successful }}</dd>
+            </div>
+            <div>
+              <dt>Hit&#64;{{ evaluatedTopK() }}</dt>
+              <dd>{{ summary.hit_at_k === null ? '-' : (summary.hit_at_k | percent: '1.0-1') }}</dd>
+            </div>
+            <div>
+              <dt>MRR&#64;{{ evaluatedTopK() }}</dt>
+              <dd>{{ summary.mrr_at_k === null ? '-' : (summary.mrr_at_k | number: '1.3-3') }}</dd>
+            </div>
+            <div>
+              <dt>Hibás keresés</dt>
+              <dd [class.error-text]="summary.errors > 0">{{ summary.errors }}</dd>
+            </div>
+          </dl>
+        </section>
+      }
+    </div>
+    <p class="hint">
+      A Hit&#64;{{ evaluatedTopK() }} és MRR&#64;{{ evaluatedTopK() }} a kiinduló forrás
+      megtalálását méri, a sikeres kérések alapján. Más forrás is lehet releváns; ezek tartalmi
+      megfelelőségét külön kell értékelni.
+    </p>
+  }
+
+  @if (testSet(); as set) {
+    <section class="questions-panel" aria-label="Kérdések és találatok">
+      <div class="panel-heading">
+        <h2>Kérdések és találatok</h2>
+        <p>Nyiss meg egy kérdést az elvárások, a forrás és a találatok megtekintéséhez.</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Ügyfélkérdés</th>
+              @for (config of configurations(); track config.id) {
+                <th scope="col">{{ configurationLabel(config) }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (testCase of set.cases; track testCase.id) {
+              <tr [class.expanded]="expandedCase() === testCase.id">
+                <td class="question-cell">
+                  <div class="question-content">
+                    <span class="case-label">{{ testCase.id }} / {{ testCase.topic }}</span>
+                    <p>{{ testCase.question }}</p>
+                    <button
+                      class="question-toggle"
+                      (click)="toggleCase(testCase.id)"
+                      [attr.aria-expanded]="expandedCase() === testCase.id"
+                      [attr.aria-controls]="'details-' + testCase.id"
+                    >
+                      {{
+                        expandedCase() === testCase.id
+                          ? 'Részletek bezárása'
+                          : 'Elvárások és találatok'
+                      }}
+                    </button>
+                  </div>
+                </td>
+                @for (config of configurations(); track config.id) {
+                  <td class="result-cell" [attr.data-label]="configurationLabel(config)">
+                    @if (result(testCase.id, config.id); as item) {
+                      @if (item.status === 'error') {
+                        <span class="badge failed">Hiba</span>
+                      } @else if (item.first_source_rank !== null) {
+                        <span class="badge found">{{ item.first_source_rank }}. hely</span>
+                      } @else {
+                        <span class="badge missed">Nincs az első {{ evaluatedTopK() }}-ban</span>
+                      }
+                    } @else {
+                      <span class="pending">Még nincs eredmény</span>
+                    }
+                  </td>
+                }
+              </tr>
+              @if (expandedCase() === testCase.id) {
+                <tr>
+                  <td [attr.colspan]="configurations().length + 1" class="details-cell">
+                    <div class="case-details" [id]="'details-' + testCase.id">
+                      <section class="expectations">
+                        <h3>Elvárt válasz</h3>
+                        <p>{{ testCase.reference_answer }}</p>
+                        <h4>Elvárt válaszelemek</h4>
+                        <ul>
+                          @for (point of testCase.expected_answer_points; track $index) {
+                            <li>{{ point }}</li>
+                          }
+                        </ul>
+                        <h4>Megadott forrás</h4>
+                        @for (source of testCase.source_documents; track source.document_id) {
+                          <ng-container
+                            [ngTemplateOutlet]="sourceDocument"
+                            [ngTemplateOutletContext]="{ $implicit: source.document_id }"
+                          />
+                        }
+                      </section>
+                      <div class="hit-grid">
+                        @for (config of configurations(); track config.id) {
+                          <section class="hit-column">
+                            <h3>{{ configurationLabel(config) }}</h3>
+                            <small>{{ config.id }}</small>
+                            @if (result(testCase.id, config.id); as item) {
+                              @if (item.error) {
+                                <p class="error" role="alert">{{ item.error }}</p>
+                              }
+                              @if (item.response; as response) {
+                                @for (
+                                  hit of response.results.slice(0, evaluatedTopK());
+                                  track hit.chunk_id
+                                ) {
+                                  <article
+                                    class="hit"
+                                    [class.source-match]="isSource(testCase, hit.document_id)"
+                                  >
+                                    <strong>{{ hit.rank }}. találat</strong>
+                                    @if (isSource(testCase, hit.document_id)) {
+                                      <span class="match-label">Megadott forrás</span>
+                                    }
+                                    <code>{{ hit.document_id }}</code>
+                                    <small
+                                      >Koszinusztávolság:
+                                      {{ hit.distance | number: '1.4-4' }}</small
+                                    >
+                                    <small
+                                      >Chunk hossza: {{ hit.token_count }} token (chunkolási
+                                      tokenizer)</small
+                                    >
+                                    <details>
+                                      <summary>Visszakeresett chunk</summary>
+                                      <code>{{ hit.chunk_id }}</code>
+                                      <p class="message-text">{{ hit.text }}</p>
+                                    </details>
+                                    <ng-container
+                                      [ngTemplateOutlet]="sourceDocument"
+                                      [ngTemplateOutletContext]="{ $implicit: hit.document_id }"
+                                    />
+                                  </article>
+                                } @empty {
+                                  <p>Nincs találat.</p>
+                                }
+                                @if (response.results.length > evaluatedTopK()) {
+                                  <p class="hint">
+                                    Az API további
+                                    {{ response.results.length - evaluatedTopK() }} találata is
+                                    szerepel a JSON-exportban; a mérés az első
+                                    {{ evaluatedTopK() }}-at értékeli.
+                                  </p>
+                                }
+                              }
+                            } @else {
+                              <p class="pending">A keresés még nem futott le.</p>
+                            }
+                          </section>
+                        }
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <p class="hint">
+      A futás és az eredmények ezen az oldalon maradnak meg. Az oldal elhagyása előtt töltsd le a
+      JSON-fájlt.
+    </p>
+  }
+</main>
+
+<ng-template #sourceDocument let-documentId>
+  <details class="source-document" (toggle)="openDocument($event, documentId)">
+    <summary>
+      Teljes forrásbeszélgetés <code>{{ documentId }}</code>
+    </summary>
+    @if (documents()[documentId]; as state) {
+      @if (state.loading) {
+        <p role="status">Forrás betöltése...</p>
+      }
+      @if (state.error) {
+        <p class="error" role="alert">{{ state.error }}</p>
+        <button class="secondary" (click)="retryDocument(documentId)">Újrapróbálás</button>
+      }
+      @if (state.document; as document) {
+        @for (message of document.messages; track $index) {
+          <section class="source-message" [class.company-answer]="message.type === 'answer'">
+            <strong>{{
+              message.type === 'answer'
+                ? 'Válasz'
+                : message.type === 'answer_reference'
+                  ? 'Válaszhivatkozás'
+                  : 'Bejegyzés / ügyfélüzenet'
+            }}</strong>
+            <p class="message-text">{{ message.text }}</p>
+          </section>
+        }
+      }
+    }
+  </details>
+</ng-template>

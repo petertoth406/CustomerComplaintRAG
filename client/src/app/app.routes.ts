@@ -8,6 +8,11 @@ export const routes: Routes = [
   },
   { path: 'chat', pathMatch: 'full', redirectTo: '' },
   {
+    path: 'search-tests',
+    loadComponent: () => import('./search-tests/search-tests').then((module) => module.SearchTests),
+    canDeactivate: [(component: { canLeave(): boolean }) => component.canLeave()],
+  },
+  {
     path: 'api-console',
     loadComponent: () => import('./api-console/api-console').then((module) => module.ApiConsole),
   },
