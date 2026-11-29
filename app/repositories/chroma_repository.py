@@ -6,6 +6,7 @@ from typing import Any
 import chromadb
 
 from app.core.config import CHROMA_HOST, CHROMA_PORT
+from app.models.source_page import SourcePage
 from app.services.semantic_backend import SemanticBackendError
 
 
@@ -69,6 +70,18 @@ class ChromaRepository:
         except Exception as error:
             raise SemanticBackendError(f"A ChromaDB olvasás sikertelen: {error}") from error
         return list(stored.get("ids", []))
+
+    def stored_pages(self) -> set[SourcePage]:
+        try:
+            metadata_rows = self.collection.get(include=["metadatas"])["metadatas"] or []
+        except Exception as error:
+            raise SemanticBackendError(f"A ChromaDB oldalak nem olvashatók: {error}") from error
+        pages = set()
+        for metadata in metadata_rows:
+            name = (metadata or {}).get("page")
+            if isinstance(name, str) and (page := SourcePage.from_name(name)) is not None:
+                pages.add(page)
+        return pages
 
     def stored_answer_statuses(self) -> dict[str, str | None]:
         try:

@@ -160,6 +160,10 @@
         >
           {{ isLoading('embeddings') ? 'Hívás folyamatban…' : 'Embedding indítása' }}
         </button>
+        <p>A chat indexének frissítése az összes mentett oldalt feldolgozza.</p>
+        <button type="button" (click)="prepareChatIndex()" [disabled]="isLoading('embeddings')">
+          Chatindex frissítése
+        </button>
         @if (responseFor('embeddings'); as response) {
           <div class="response" [class.error]="!response.ok">
             <strong>HTTP {{ response.status }}</strong>

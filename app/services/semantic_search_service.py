@@ -47,17 +47,33 @@ class SemanticSearchService:
 
     def embed_pages(
         self,
-        pages: list[SourcePage],
+        pages: list[SourcePage] | None,
         chunk_config_ids: list[str] | None = None,
         *,
         reuse_existing: bool = False,
     ) -> list[EmbeddingSummary]:
+        """Index selected pages, or synchronize all saved pages when pages is None."""
+        synchronize = pages is None
+        if pages is None:
+            pages = self.file_repository.document_pages()
+            if not pages:
+                raise FileNotFoundError("Nem található mentett documents.jsonl fájl.")
+
         configs = self.chunk_config_registry.resolve(chunk_config_ids)
-        return [
+        summaries = [
             self.embed_page(page, config, reuse_existing=reuse_existing)
             for page in pages
             for config in configs
         ]
+        if synchronize:
+            saved_pages = set(self.file_repository.document_pages())
+            for config in configs:
+                vector_store = self.vector_store_for(config)
+                for page in vector_store.stored_pages() - saved_pages:
+                    with self.file_repository.page_lock(page):
+                        if not (self.file_repository.page_dir(page) / "documents.jsonl").is_file():
+                            vector_store.delete(vector_store.stored_ids_for_page(page.name))
+        return summaries
 
     def embed_page(
         self,

@@ -1,7 +1,6 @@
 """Storage compatible with the existing output/levelek*/ layout."""
 
 import json
-import re
 import shutil
 from dataclasses import asdict
 from datetime import datetime, timezone
@@ -91,9 +90,9 @@ class FileRepository:
     def document_pages(self) -> list[SourcePage]:
         pages = []
         for path in self.output_dir.glob("levelek*/documents.jsonl"):
-            match = re.fullmatch(r"levelek([1-9][0-9]*)?", path.parent.name)
-            if match and path.is_file():
-                pages.append(SourcePage(int(match[1]) if match[1] else None))
+            page = SourcePage.from_name(path.parent.name)
+            if page is not None and path.is_file():
+                pages.append(page)
         return sorted(pages, key=lambda page: page.page_id or 0)
 
     def load_document_models(self, page: SourcePage) -> list[CanonicalDocument]:

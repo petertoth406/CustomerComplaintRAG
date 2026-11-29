@@ -171,7 +171,7 @@ def create_embeddings(
 ) -> EmbeddingResponse:
     try:
         summaries = service.embed_pages(
-            request.source_pages(),
+            None if request.all_saved_pages else request.source_pages(),
             request.chunk_config_ids,
             reuse_existing=request.reuse_existing,
         )
