@@ -10,3 +10,9 @@ output_*
 postman
 test_*.py
 *.log
+submission
+tmp
+scripts/*.csv
+scripts/selection.json
+scripts/USAGE.txt
+scripts/index_progress*.jsonl

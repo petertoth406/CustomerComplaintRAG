@@ -16,3 +16,6 @@ __pycache__/
 #!.vscode/settings.json
 #!.vscode/extensions.json
 /planning
+/submission/output*/
+/scripts/candidates*.csv
+/scripts/index_progress*.jsonl

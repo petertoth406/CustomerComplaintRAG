@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 
 from app.api.dependencies import get_semantic_service
 from app.clients.source_client import SourceDownloadError
-from app.core.config import DEV_MODE
+from app.core.config import DEV_MODE, READ_ONLY_CORPUS
 from app.schemas.preprocessing import (
     AnswersResponse,
     DownloadRequest,
@@ -33,6 +33,11 @@ router = APIRouter(prefix="/preprocessing", tags=["preprocessing"])
 
 
 def get_service() -> PreprocessingService:
+    if READ_ONLY_CORPUS:
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN,
+            "Ez a példány csak a beadott dokumentumokat használja; a webes újrafeldolgozás le van tiltva.",
+        )
     return PreprocessingService()
 
 

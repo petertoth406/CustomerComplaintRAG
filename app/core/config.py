@@ -23,6 +23,7 @@ DEFAULT_CHUNK_CONFIG_ID = os.getenv(
 )
 SOURCE_INSECURE = os.getenv("SOURCE_INSECURE", "false").lower() in {"1", "true", "yes"}
 DEV_MODE = os.getenv("DEV_MODE", "false").lower() in {"1", "true", "yes"}
+READ_ONLY_CORPUS = os.getenv("READ_ONLY_CORPUS", "false").lower() in {"1", "true", "yes"}
 
 
 CanonicalDocumentSchemaVersion = Literal["1.0"]
