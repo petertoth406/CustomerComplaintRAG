@@ -28,6 +28,25 @@ header h2 {
   font-size: 1.2rem;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (max-width: 40rem) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
 button {
   padding: 0.4rem 0.65rem;
   border: 1px solid #cbd5e1;

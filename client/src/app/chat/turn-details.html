@@ -1,11 +1,19 @@
 <dialog #dialog aria-labelledby="turn-details-title" (close)="state.set(null)">
   <header>
     <h2 id="turn-details-title">A válasz részletei</h2>
-    <form method="dialog"><button type="submit" autofocus>Bezárás</button></form>
+    <div class="header-actions">
+      <button type="button" (click)="downloadAudit()" [disabled]="!state()?.data || exporting()">
+        {{ exporting() ? 'Exportálás...' : 'Audit letöltése (JSON)' }}
+      </button>
+      <form method="dialog"><button type="submit" autofocus>Bezárás</button></form>
+    </div>
   </header>
 
   @if (state(); as details) {
     <div class="content">
+      @if (exportError()) {
+        <p role="alert">{{ exportError() }}</p>
+      }
       <h3>Eredeti kérdés</h3>
       <p class="text">{{ details.question }}</p>
 
@@ -17,6 +25,12 @@
       }
 
       @if (details.data; as data) {
+        <h3>Futás adatai</h3>
+        <p class="metadata">Azonosító: {{ data.run_id }}</p>
+        <p class="metadata">
+          Kezdete: {{ data.started_at | date: 'yyyy.MM.dd. HH:mm:ss' }} / Vége:
+          {{ data.completed_at | date: 'yyyy.MM.dd. HH:mm:ss' }}
+        </p>
         <h3>Átfogalmazott keresőkérdés</h3>
         <p class="text">{{ data.rewritten_question ?? 'Nem történt átfogalmazás.' }}</p>
 
@@ -24,10 +38,15 @@
         <p class="metadata">
           {{ data.collection_name }} · {{ data.chunk_config_id }} · {{ data.embedding_model }} ·
           távolsághatár {{ data.max_distance | number: '1.2-2' }}
-          @if (data.retrieval_top_k !== undefined) { · top {{ data.retrieval_top_k }} }
+          @if (data.retrieval_top_k !== undefined) {
+            · top {{ data.retrieval_top_k }}
+          }
         </p>
         @if (data.chunk_tokenizer_model) {
-          <p class="metadata">Chunkok tokenizálója: {{ data.chunk_tokenizer_model }} · {{ data.chunk_tokenizer_revision }}</p>
+          <p class="metadata">
+            Chunkok tokenizálója: {{ data.chunk_tokenizer_model }} ·
+            {{ data.chunk_tokenizer_revision }}
+          </p>
         }
         @for (
           search of [
@@ -86,7 +105,11 @@
               <pre>{{ message['szöveg'] }}</pre>
             }
             @if (source.source_url) {
-              <p><a [href]="source.source_url" target="_blank" rel="noopener noreferrer">Eredeti forrás</a></p>
+              <p>
+                <a [href]="source.source_url" target="_blank" rel="noopener noreferrer"
+                  >Eredeti forrás</a
+                >
+              </p>
             }
           </details>
         } @empty {
@@ -121,23 +144,38 @@
                 </div>
                 <div>
                   <dt>Becsült bemenet</dt>
-                  <dd>
-                    {{ call.metrics.estimated_input_tokens }} token
-                  </dd>
+                  <dd>{{ call.metrics.estimated_input_tokens }} token</dd>
                 </div>
                 <div>
                   <dt>Tényleges bemenet (Ollama)</dt>
                   <dd>{{ call.metrics.prompt_eval_count ?? '–' }} token</dd>
                 </div>
-                @if (call.metrics.prompt_token_delta !== undefined && call.metrics.prompt_token_delta !== null) {
-                  <div><dt>Tényleges − becsült</dt><dd>{{ call.metrics.prompt_token_delta }} token</dd></div>
+                @if (
+                  call.metrics.prompt_token_delta !== undefined &&
+                  call.metrics.prompt_token_delta !== null
+                ) {
+                  <div>
+                    <dt>Tényleges − becsült</dt>
+                    <dd>{{ call.metrics.prompt_token_delta }} token</dd>
+                  </div>
                 }
                 @if (call.metrics.input_budget_tokens !== undefined) {
-                  <div><dt>Bemeneti keret</dt><dd>{{ call.metrics.input_budget_tokens }} token</dd></div>
-                  <div><dt>Biztonsági tartalék</dt><dd>{{ call.metrics.safety_tokens }} token</dd></div>
+                  <div>
+                    <dt>Bemeneti keret</dt>
+                    <dd>{{ call.metrics.input_budget_tokens }} token</dd>
+                  </div>
+                  <div>
+                    <dt>Biztonsági tartalék</dt>
+                    <dd>{{ call.metrics.safety_tokens }} token</dd>
+                  </div>
                 }
                 @if (call.metrics.tokenizer_model) {
-                  <div><dt>Generálási tokenizáló</dt><dd>{{ call.metrics.tokenizer_model }} · {{ call.metrics.tokenizer_revision }}</dd></div>
+                  <div>
+                    <dt>Generálási tokenizáló</dt>
+                    <dd>
+                      {{ call.metrics.tokenizer_model }} · {{ call.metrics.tokenizer_revision }}
+                    </dd>
+                  </div>
                 }
                 <div>
                   <dt>Kimenet</dt>

@@ -11,7 +11,7 @@ from uuid import uuid4
 from pydantic import JsonValue
 
 from app.core.config import CHAT_DB_PATH
-from app.schemas.chat import Conversation, ConversationSummary, SavedTurn
+from app.schemas.chat import AuditExport, AuditHistoryTurn, Conversation, ConversationSummary, SavedTurn
 
 
 class ChatRepository:
@@ -115,6 +115,29 @@ class ChatRepository:
                 "UPDATE conversations SET title = ? WHERE id = ?", (title, conversation_id)
             )
             return updated.rowcount == 1
+
+    def get_turn_audit(self, conversation_id: str, number: int) -> AuditExport | None:
+        conversation = self.get(conversation_id)
+        if conversation is None:
+            return None
+        turn = next((turn for turn in conversation.turns if turn.number == number), None)
+        details = self.get_turn_details(conversation_id, number)
+        if turn is None or details is None:
+            return None
+        return AuditExport(
+            run_id=details.pop("run_id"),
+            started_at=details.pop("started_at"),
+            completed_at=details.pop("completed_at"),
+            conversation_id=conversation_id,
+            turn_number=number,
+            question=turn.question,
+            answer=turn.answer,
+            history=[
+                AuditHistoryTurn(question=previous.question, answer=previous.answer)
+                for previous in conversation.turns if previous.number < number
+            ],
+            details=details,
+        )
 
     def delete(self, conversation_id: str) -> None:
         with self._connect() as connection:

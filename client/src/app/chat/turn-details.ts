@@ -1,4 +1,4 @@
-import { DecimalPipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
@@ -42,6 +42,9 @@ interface ModelCall {
 }
 
 interface TurnDetails {
+  run_id: string;
+  started_at: string;
+  completed_at: string;
   rewritten_question: string | null;
   chunk_config_id: string;
   collection_name: string;
@@ -67,11 +70,12 @@ interface DetailsState {
   data?: TurnDetails;
   loading?: boolean;
   message?: string;
+  auditUrl?: string;
 }
 
 @Component({
   selector: 'app-chat-turn-details',
-  imports: [DecimalPipe],
+  imports: [DatePipe, DecimalPipe],
   templateUrl: './turn-details.html',
   styleUrl: './turn-details.scss',
 })
@@ -80,6 +84,8 @@ export class ChatTurnDetails {
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
   readonly state = signal<DetailsState | null>(null);
+  readonly exporting = signal(false);
+  readonly exportError = signal('');
   readonly stages = [
     { key: 'rewrite', label: 'Kérdés átfogalmazása' },
     { key: 'answer', label: 'Válasz generálása' },
@@ -94,6 +100,8 @@ export class ChatTurnDetails {
   };
 
   async open(question: string, url: string | null): Promise<void> {
+    this.exporting.set(false);
+    this.exportError.set('');
     const pending: DetailsState = url
       ? { question, loading: true }
       : {
@@ -109,12 +117,34 @@ export class ChatTurnDetails {
     try {
       const data = await firstValueFrom(this.http.get<TurnDetails>(url));
       if (this.state() === pending) {
-        this.state.set({ question, data });
+        this.state.set({ question, data, auditUrl: url.replace(/\/details$/, '/audit') });
       }
     } catch {
       if (this.state() === pending) {
         this.state.set({ question, message: 'A válasz részletei nem tölthetők be.' });
       }
+    }
+  }
+
+  async downloadAudit(): Promise<void> {
+    const current = this.state();
+    if (!current?.data || !current.auditUrl || this.exporting()) return;
+    this.exporting.set(true);
+    this.exportError.set('');
+    try {
+      const blob = await firstValueFrom(this.http.get(current.auditUrl, { responseType: 'blob' }));
+      if (this.state() !== current) return;
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `rag-audit-${current.data.run_id}.json`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+      if (this.state() === current)
+        this.exportError.set('Az auditexport nem tölthető le. Próbáld újra.');
+    } finally {
+      if (this.state() === current) this.exporting.set(false);
     }
   }
 }
