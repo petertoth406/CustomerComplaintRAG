@@ -52,6 +52,11 @@ class GenerationMetrics:
     eval_count: int | None
     total_duration_ns: int | None
     load_duration_ns: int | None
+    tokenizer_model: str
+    tokenizer_revision: str
+    input_budget_tokens: int
+    safety_tokens: int
+    prompt_token_delta: int | None
 
 
 @dataclass(frozen=True)
@@ -61,6 +66,8 @@ class GenerationCall:
     options: dict[str, int]
     metrics: GenerationMetrics
     response: str
+    output_schema: dict
+    think: bool
 
 
 class GenerationService:
@@ -81,6 +88,8 @@ class GenerationService:
         return self._input_size(system, json.dumps(payload, ensure_ascii=False))
 
     def input_budget(self, max_output_tokens: int) -> int:
+        if max_output_tokens < 1 or max_output_tokens + self.settings.safety_tokens >= self.settings.context_tokens:
+            raise ValueError("A kimeneti tokenkeret nem fér el a generálási kontextusban.")
         return self.settings.context_tokens - self.settings.safety_tokens - max_output_tokens
 
     def generate(
@@ -97,11 +106,12 @@ class GenerationService:
             raise ValueError("A kérdés nem fér el a generálási kontextuskeretben.")
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user_text}]
         options = {"num_ctx": self.settings.context_tokens, "num_predict": max_output_tokens, "temperature": 0}
+        output_schema = schema.model_json_schema()
         try:
             response = self.client.chat(
                 model=self.settings.model,
                 messages=messages,
-                format=schema.model_json_schema(),
+                format=output_schema,
                 options=options,
                 think=False,
                 stream=False,
@@ -122,8 +132,18 @@ class GenerationService:
             eval_count=response.eval_count,
             total_duration_ns=response.total_duration,
             load_duration_ns=response.load_duration,
+            tokenizer_model=self.settings.tokenizer_model,
+            tokenizer_revision=self.settings.tokenizer_revision,
+            input_budget_tokens=self.input_budget(max_output_tokens),
+            safety_tokens=self.settings.safety_tokens,
+            prompt_token_delta=(
+                response.prompt_eval_count - input_tokens
+                if response.prompt_eval_count is not None else None
+            ),
         )
-        return result, GenerationCall(self.settings.model, messages, options, metrics, response_text)
+        return result, GenerationCall(
+            self.settings.model, messages, options, metrics, response_text, output_schema, False,
+        )
 
     def _input_size(self, system: str, user_text: str) -> int:
         # The safety budget covers the Ollama model's chat template and special tokens.

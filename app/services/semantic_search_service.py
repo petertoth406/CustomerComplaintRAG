@@ -116,6 +116,8 @@ class SemanticSearchService:
                 "token_count": chunk.token_count,
                 "source_url": chunk.source_url,
                 "answer_status": answer_statuses[chunk.document_id],
+                "embedding_model": self.embedding_service.model,
+                "embedding_context_tokens": self.embedding_service.context_tokens,
             }
             if chunk.source_page_id is not None:
                 metadata["page_id"] = chunk.source_page_id

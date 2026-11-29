@@ -31,6 +31,18 @@ interface Conversation extends ConversationSummary {
   turns: Turn[];
 }
 
+interface ChunkConfiguration {
+  id: string;
+  strategy: 'structural' | 'fixed_token';
+  max_tokens: number | null;
+  overlap_tokens: number;
+}
+
+interface ChatConfigurations {
+  default_chunk_config_id: string;
+  configurations: ChunkConfiguration[];
+}
+
 const CONVERSATIONS_URL = '/api/v1/chat/conversations';
 
 @Component({
@@ -54,6 +66,8 @@ export class Chat implements OnInit {
   readonly editingId = signal<string | null>(null);
   readonly maxTitleLength = 80;
   readonly maxQuestionLength = 8000;
+  readonly chunkConfigurations = signal<ChunkConfiguration[]>([]);
+  chunkConfigId = '';
   draft = '';
   renameDraft = '';
 
@@ -62,7 +76,22 @@ export class Chat implements OnInit {
   }
 
   async loadHistory(): Promise<void> {
-    await this.run(() => this.openLatestConversation());
+    await this.run(async () => {
+      const options = await firstValueFrom(
+        this.http.get<ChatConfigurations>('/api/v1/chat/configurations'),
+      );
+      this.chunkConfigurations.set(options.configurations);
+      if (!options.configurations.some((config) => config.id === this.chunkConfigId)) {
+        this.chunkConfigId = options.default_chunk_config_id;
+      }
+      await this.openLatestConversation();
+    });
+  }
+
+  configurationLabel(config: ChunkConfiguration): string {
+    return config.strategy === 'structural'
+      ? 'Dokumentumszerkezet alapján'
+      : `${config.max_tokens} token / ${config.overlap_tokens} token átfedés`;
   }
 
   async openConversation(id: string): Promise<void> {
@@ -144,7 +173,7 @@ export class Chat implements OnInit {
   async send(): Promise<void> {
     const conversation = this.active();
     const question = this.draft.trim();
-    if (!conversation || !question || question.length > this.maxQuestionLength) {
+    if (!conversation || !question || question.length > this.maxQuestionLength || !this.chunkConfigId) {
       return;
     }
 
@@ -156,6 +185,7 @@ export class Chat implements OnInit {
           this.http.post<Conversation>(`${CONVERSATIONS_URL}/${conversation.id}/turns`, {
             question,
             after: conversation.turns.length,
+            chunk_config_id: this.chunkConfigId,
           }),
         );
         this.show(updated, true);

@@ -6,13 +6,15 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import JsonValue
 
+from app.core.chunk_config import ChunkConfigRegistry
+from app.core.config import CHAT_CHUNK_CONFIG_ID
 from app.repositories.chat_repository import ChatRepository
-from app.schemas.chat import Conversation, ConversationSummary, RenameConversationRequest, SavedTurn, TurnRequest
+from app.schemas.chat import ChatConfigurations, Conversation, ConversationSummary, RenameConversationRequest, SavedTurn, TurnRequest
 from app.services.conversation_service import ConversationService, TurnExchange
 from app.services.semantic_backend import SemanticBackendError
 
 
-router = APIRouter(prefix="/chat/conversations", tags=["chat"])
+router = APIRouter(prefix="/chat", tags=["chat"])
 
 
 def get_chat_repository() -> ChatRepository:
@@ -22,17 +24,25 @@ def get_chat_repository() -> ChatRepository:
 Repository = Annotated[ChatRepository, Depends(get_chat_repository)]
 
 
-@router.get("")
+@router.get("/configurations")
+def get_configurations() -> ChatConfigurations:
+    return ChatConfigurations(
+        default_chunk_config_id=CHAT_CHUNK_CONFIG_ID,
+        configurations=ChunkConfigRegistry().all(),
+    )
+
+
+@router.get("/conversations")
 def list_conversations(repository: Repository) -> list[ConversationSummary]:
     return repository.list_conversations()
 
 
-@router.post("", status_code=status.HTTP_201_CREATED)
+@router.post("/conversations", status_code=status.HTTP_201_CREATED)
 def create_conversation(repository: Repository) -> Conversation:
     return repository.create()
 
 
-@router.get("/{conversation_id}")
+@router.get("/conversations/{conversation_id}")
 def get_conversation(conversation_id: str, repository: Repository) -> Conversation:
     conversation = repository.get(conversation_id)
     if conversation is None:
@@ -40,7 +50,7 @@ def get_conversation(conversation_id: str, repository: Repository) -> Conversati
     return conversation
 
 
-@router.patch("/{conversation_id}")
+@router.patch("/conversations/{conversation_id}")
 def rename_conversation(
     conversation_id: str, request: RenameConversationRequest, repository: Repository
 ) -> ConversationSummary:
@@ -49,12 +59,12 @@ def rename_conversation(
     return ConversationSummary(id=conversation_id, title=request.title)
 
 
-@router.delete("/{conversation_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete("/conversations/{conversation_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_conversation(conversation_id: str, repository: Repository) -> None:
     repository.delete(conversation_id)
 
 
-@router.get("/{conversation_id}/turns/{number}/details")
+@router.get("/conversations/{conversation_id}/turns/{number}/details")
 def get_turn_details(conversation_id: str, number: int, repository: Repository) -> dict[str, JsonValue]:
     details = repository.get_turn_details(conversation_id, number)
     if details is None:
@@ -62,13 +72,16 @@ def get_turn_details(conversation_id: str, number: int, repository: Repository) 
     return details
 
 
-@router.post("/{conversation_id}/turns")
+@router.post("/conversations/{conversation_id}/turns")
 def send_turn(conversation_id: str, request: TurnRequest, repository: Repository) -> Conversation:
     conversation = get_conversation(conversation_id, repository)
     if request.after == len(conversation.turns):
         history = [TurnExchange(turn.question, turn.answer) for turn in conversation.turns]
         try:
-            result = ConversationService().answer(request.question, history)
+            ChunkConfigRegistry().get(request.chunk_config_id)
+            result = ConversationService().answer(
+                request.question, history, chunk_config_id=request.chunk_config_id,
+            )
         except ValueError as error:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(error)) from error
         except SemanticBackendError as error:
@@ -86,5 +99,8 @@ def send_turn(conversation_id: str, request: TurnRequest, repository: Repository
         conversation = get_conversation(conversation_id, repository)
 
     if request.after < len(conversation.turns) and conversation.turns[request.after].question == request.question:
-        return conversation
+        details = repository.get_turn_details(conversation_id, request.after + 1)
+        saved_config = details.get("chunk_config_id") if details else CHAT_CHUNK_CONFIG_ID
+        if saved_config == request.chunk_config_id:
+            return conversation
     raise HTTPException(status.HTTP_409_CONFLICT, "A beszélgetés időközben megváltozott.")

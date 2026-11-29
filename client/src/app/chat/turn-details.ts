@@ -16,7 +16,9 @@ interface PromptSource {
   id: number;
   document_id: string;
   chunk_id: string;
-  messages: { szerep: 'panaszos' | 'cég'; szöveg: string }[];
+  text?: string;
+  source_url?: string;
+  messages?: { szerep: 'panaszos' | 'cég'; szöveg: string }[];
 }
 
 interface ModelCall {
@@ -31,6 +33,11 @@ interface ModelCall {
     eval_count: number | null;
     total_duration_ns: number | null;
     load_duration_ns: number | null;
+    tokenizer_model?: string;
+    tokenizer_revision?: string;
+    input_budget_tokens?: number;
+    safety_tokens?: number;
+    prompt_token_delta?: number | null;
   };
 }
 
@@ -42,7 +49,11 @@ interface TurnDetails {
   max_distance: number;
   direct_hits: SearchHit[];
   rewritten_hits: SearchHit[];
-  context_excluded_document_ids: string[];
+  context_excluded_chunk_ids?: string[];
+  context_excluded_document_ids?: string[];
+  retrieval_top_k?: number;
+  chunk_tokenizer_model?: string;
+  chunk_tokenizer_revision?: string;
   sources_in_prompt: PromptSource[];
   model_calls: Partial<Record<'rewrite' | 'answer' | 'retry', ModelCall>>;
   marked_source?: { document_id: string; url: string } | null;
@@ -76,7 +87,7 @@ export class ChatTurnDetails {
   ] as const;
   readonly outcomes: Record<string, string> = {
     selected: 'Jelölt',
-    duplicate: 'Ismétlődő ügy',
+    duplicate: 'Ismétlődő találat',
     out_of_range: 'Távolsághatáron túl',
     no_company_answer: 'Nincs céges válasz',
     outside_top: 'Jelöltlimiten túl',

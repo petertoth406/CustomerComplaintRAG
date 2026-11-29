@@ -10,6 +10,7 @@ OUTPUT_DIR = Path(
     os.getenv("OUTPUT_DIR", Path(__file__).resolve().parents[2] / "output")
 )
 CHAT_DB_PATH = Path(os.getenv("CHAT_DB_PATH", OUTPUT_DIR / "chat.sqlite3"))
+CHAT_CHUNK_CONFIG_ID = "fixed_500_100_v1"
 CHUNK_CONFIG_DIR = Path(
     os.getenv(
         "CHUNK_CONFIG_DIR",
@@ -31,6 +32,7 @@ OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
 OLLAMA_EMBEDDING_MODEL = os.getenv(
     "OLLAMA_EMBEDDING_MODEL", "bge-m3"
 )
+OLLAMA_EMBEDDING_CONTEXT_TOKENS = int(os.getenv("OLLAMA_EMBEDDING_CONTEXT_TOKENS", "8192"))
 RAG_GENERATION_MODEL = os.getenv("RAG_GENERATION_MODEL", "qwen3:4b")
 RAG_TOKENIZER_MODEL = os.getenv("RAG_TOKENIZER_MODEL", "Qwen/Qwen3-4B")
 RAG_TOKENIZER_REVISION = os.getenv(

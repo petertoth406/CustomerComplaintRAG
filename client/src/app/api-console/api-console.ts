@@ -118,7 +118,7 @@ export class ApiConsole {
   prepareChatIndex(): void {
     void this.send('embeddings', 'POST', '/api/v1/preprocessing/embeddings', {
       all_saved_pages: true,
-      chunk_config_ids: ['fixed_500_100_v1'],
+      chunk_config_ids: this.selectedChunkConfigIds(),
       reuse_existing: true,
     });
   }

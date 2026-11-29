@@ -87,6 +87,19 @@
     </aside>
 
     <section class="chat-window" aria-label="Aktuális beszélgetés" [attr.aria-busy]="busy()">
+      <div class="configuration">
+        <label for="chunk-config">Keresési konfiguráció</label>
+        <select
+          id="chunk-config"
+          [(ngModel)]="chunkConfigId"
+          [disabled]="busy() || chunkConfigurations().length === 0"
+        >
+          @for (config of chunkConfigurations(); track config.id) {
+            <option [value]="config.id">{{ configurationLabel(config) }}</option>
+          }
+        </select>
+        <p class="hint">A következő kérdéshez használt beállítás. Összehasonlításhoz indíts új beszélgetést.</p>
+      </div>
       <div #transcript class="transcript" tabindex="0" aria-label="Üzenetek">
         @if (active(); as conversation) {
           @for (turn of conversation.turns; track turn.number) {
@@ -148,7 +161,7 @@
             [(ngModel)]="draft"
             [disabled]="busy()"
           ></textarea>
-          <button class="primary" type="submit" [disabled]="busy() || !draft.trim()">Küldés</button>
+          <button class="primary" type="submit" [disabled]="busy() || !draft.trim() || !chunkConfigId">Küldés</button>
         </form>
       }
     </section>
