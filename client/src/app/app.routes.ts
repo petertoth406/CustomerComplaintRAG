@@ -3,6 +3,12 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
+    pathMatch: 'full',
+    loadComponent: () => import('./chat/chat').then((module) => module.Chat),
+  },
+  { path: 'chat', pathMatch: 'full', redirectTo: '' },
+  {
+    path: 'api-console',
     loadComponent: () => import('./api-console/api-console').then((module) => module.ApiConsole),
   },
   {
