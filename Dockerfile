@@ -14,7 +14,7 @@ RUN python -m pip install --upgrade pip \
 COPY app ./app
 COPY config ./config
 
-RUN python -c "from tokenizers import Tokenizer; from app.core.chunk_config import ChunkConfigRegistry; configs=ChunkConfigRegistry().all(); keys={(config.tokenizer_model, config.tokenizer_revision) for config in configs}; [Tokenizer.from_pretrained(model, revision=revision) for model, revision in keys]"
+RUN python -c "from tokenizers import Tokenizer; from app.core.chunk_config import ChunkConfigRegistry; from app.core.config import RAG_TOKENIZER_MODEL, RAG_TOKENIZER_REVISION; keys={(config.tokenizer_model, config.tokenizer_revision) for config in ChunkConfigRegistry().all()}; keys.add((RAG_TOKENIZER_MODEL, RAG_TOKENIZER_REVISION)); [Tokenizer.from_pretrained(model, revision=revision) for model, revision in keys]"
 
 RUN useradd --create-home --uid 10001 appuser \
     && mkdir -p /app/output \
