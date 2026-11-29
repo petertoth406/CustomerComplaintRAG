@@ -54,6 +54,15 @@ class GenerationMetrics:
     load_duration_ns: int | None
 
 
+@dataclass(frozen=True)
+class GenerationCall:
+    model: str
+    messages: list[dict[str, str]]
+    options: dict[str, int]
+    metrics: GenerationMetrics
+    response: str
+
+
 class GenerationService:
     def __init__(
         self,
@@ -81,17 +90,19 @@ class GenerationService:
         schema: type[ResponseModel],
         *,
         max_output_tokens: int,
-    ) -> tuple[ResponseModel, GenerationMetrics]:
+    ) -> tuple[ResponseModel, GenerationCall]:
         user_text = json.dumps(payload, ensure_ascii=False)
         input_tokens = self._input_size(system, user_text)
         if input_tokens > self.input_budget(max_output_tokens):
             raise ValueError("A kérdés nem fér el a generálási kontextuskeretben.")
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": user_text}]
+        options = {"num_ctx": self.settings.context_tokens, "num_predict": max_output_tokens, "temperature": 0}
         try:
             response = self.client.chat(
                 model=self.settings.model,
-                messages=[{"role": "system", "content": system}, {"role": "user", "content": user_text}],
+                messages=messages,
                 format=schema.model_json_schema(),
-                options={"num_ctx": self.settings.context_tokens, "num_predict": max_output_tokens, "temperature": 0},
+                options=options,
                 think=False,
                 stream=False,
             )
@@ -99,10 +110,11 @@ class GenerationService:
                 raise ValueError("Elfogyott a kimeneti tokenkeret.")
             if (response.prompt_eval_count or 0) + max_output_tokens > self.settings.context_tokens:
                 raise ValueError("A tényleges modellbemenet meghaladta a kontextuskeretet.")
-            result = schema.model_validate_json(response.message.content or "")
+            response_text = response.message.content or ""
+            result = schema.model_validate_json(response_text)
         except Exception as error:
             raise SemanticBackendError(f"Az Ollama-generálás sikertelen ({error}).") from error
-        return result, GenerationMetrics(
+        metrics = GenerationMetrics(
             model=response.model or self.settings.model,
             estimated_input_tokens=input_tokens,
             max_output_tokens=max_output_tokens,
@@ -111,6 +123,7 @@ class GenerationService:
             total_duration_ns=response.total_duration,
             load_duration_ns=response.load_duration,
         )
+        return result, GenerationCall(self.settings.model, messages, options, metrics, response_text)
 
     def _input_size(self, system: str, user_text: str) -> int:
         # The safety budget covers the Ollama model's chat template and special tokens.

@@ -9,6 +9,7 @@ BASE_URL = "https://fogyasztovedelem.hu/Varia_x"
 OUTPUT_DIR = Path(
     os.getenv("OUTPUT_DIR", Path(__file__).resolve().parents[2] / "output")
 )
+CHAT_DB_PATH = Path(os.getenv("CHAT_DB_PATH", OUTPUT_DIR / "chat.sqlite3"))
 CHUNK_CONFIG_DIR = Path(
     os.getenv(
         "CHUNK_CONFIG_DIR",
