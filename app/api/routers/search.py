@@ -17,7 +17,7 @@ Service = Annotated[SemanticSearchService, Depends(get_semantic_service)]
 @router.post("", response_model=SearchResponse)
 def search(request: SearchRequest, service: Service) -> SearchResponse:
     try:
-        hits = service.search(request.query, request.chunk_config_id)
+        hits = service.search(request.query, request.chunk_config_id, top_k=request.top_k)
     except ValueError as error:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,

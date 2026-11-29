@@ -33,6 +33,7 @@ services:
       CHROMA_PORT: "8000"
     volumes:
       - ${SUBMISSION_OUTPUT_DIR:-../submission/output}:/workspace/output
+      - ../testset:/app/testset:ro
       - ./__init__.py:/app/scripts/__init__.py:ro
       - ./index_dataset.py:/app/scripts/index_dataset.py:ro
     depends_on:

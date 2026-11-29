@@ -45,6 +45,7 @@ class EmbeddingResponse(BaseModel):
 class SearchRequest(BaseModel):
     query: str = Field(min_length=1)
     chunk_config_id: str = DEFAULT_CHUNK_CONFIG_ID
+    top_k: int = Field(default=5, ge=1, le=20)
 
 
 class SearchHit(BaseModel):

@@ -181,7 +181,11 @@ class SemanticSearchService:
         self,
         query: str,
         chunk_config_id: str,
+        *,
+        top_k: int = TOP_RESULTS,
     ) -> list[dict[str, Any]]:
+        if not 1 <= top_k <= 20:
+            raise ValueError("A top k értékének 1 és 20 közé kell esnie.")
         query_text = query.strip()
         if not query_text:
             raise ValueError("A keresési szöveg nem lehet üres.")
@@ -190,7 +194,7 @@ class SemanticSearchService:
         query_embedding = self.embedding_service.embed([query_text])[0]
         results = self.vector_store_for(config).search(
             query_embedding,
-            n_results=TOP_RESULTS,
+            n_results=top_k,
         )
         hits: list[dict[str, Any]] = []
         for rank, result in enumerate(results, start=1):
