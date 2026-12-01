@@ -1,4 +1,12 @@
+# Runtime: Python 3.12 (Dockerfile).
+# Docker: Engine/Desktop with Compose v2+; Windows: WSL 2, Linux containers.
+# Local client: Node.js 22.22.3+ (22.x), npm 11.17.0; install with npm ci.
+# Angular/TypeScript/RxJS: client/package.json and client/package-lock.json.
+# Services via Compose: Ollama 0.34.1, ChromaDB 1.5.9, nginx 1.29.
+# Optional GPU: NVIDIA driver and Docker GPU support.
+# Non-Python prerequisites above are not installed by pip.
 fastapi
+pydantic>=2,<3
 uvicorn
 beautifulsoup4
 PyYAML==6.0.3

@@ -1,0 +1,89 @@
+# Standalone configuration: do not combine with compose.yaml.
+name: customer-complaint-rag-submission
+
+services:
+  client:
+    build:
+      context: ../client
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:${SUBMISSION_CLIENT_PORT:-4201}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:${SUBMISSION_API_PORT:-8002}:8000"
+    environment:
+      OUTPUT_DIR: /workspace/output
+      CHAT_DB_PATH: /workspace/output/chat.sqlite3
+      READ_ONLY_CORPUS: "true"
+      DEV_MODE: "false"
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_EMBEDDING_MODEL: "${OLLAMA_EMBEDDING_MODEL:-bge-m3}"
+      OLLAMA_EMBEDDING_CONTEXT_TOKENS: "8192"
+      RAG_GENERATION_MODEL: "${RAG_GENERATION_MODEL:-qwen3:4b}"
+      EMBEDDING_BATCH_SIZE: "${EMBEDDING_BATCH_SIZE:-32}"
+      CHROMA_HOST: chromadb
+      CHROMA_PORT: "8000"
+    volumes:
+      - ${SUBMISSION_OUTPUT_DIR:-../submission/output}:/workspace/output
+      - ../testset:/app/testset:ro
+      - ./__init__.py:/app/scripts/__init__.py:ro
+      - ./index_dataset.py:/app/scripts/index_dataset.py:ro
+    depends_on:
+      ollama-model-pull:
+        condition: service_completed_successfully
+      chromadb:
+        condition: service_started
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:0.34.1
+    ports:
+      - "127.0.0.1:${SUBMISSION_OLLAMA_PORT:-11435}:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  ollama-model-pull:
+    image: ollama/ollama:0.34.1
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_EMBEDDING_MODEL: "${OLLAMA_EMBEDDING_MODEL:-bge-m3}"
+      RAG_GENERATION_MODEL: "${RAG_GENERATION_MODEL:-qwen3:4b}"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - 'ollama pull "$${OLLAMA_EMBEDDING_MODEL}" && ollama pull "$${RAG_GENERATION_MODEL}"'
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
+
+  chromadb:
+    image: chromadb/chroma:1.5.9
+    ports:
+      - "127.0.0.1:${SUBMISSION_CHROMA_PORT:-8003}:8000"
+    environment:
+      IS_PERSISTENT: "TRUE"
+      ANONYMIZED_TELEMETRY: "FALSE"
+      CONFIG_PATH: /config.yaml
+    volumes:
+      - chroma_data:/data
+      - ../docker/chroma-config.yaml:/config.yaml:ro
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
+  chroma_data:

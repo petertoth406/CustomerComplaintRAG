@@ -3,6 +3,17 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
+    pathMatch: 'full',
+    loadComponent: () => import('./chat/chat').then((module) => module.Chat),
+  },
+  { path: 'chat', pathMatch: 'full', redirectTo: '' },
+  {
+    path: 'search-tests',
+    loadComponent: () => import('./search-tests/search-tests').then((module) => module.SearchTests),
+    canDeactivate: [(component: { canLeave(): boolean }) => component.canLeave()],
+  },
+  {
+    path: 'api-console',
     loadComponent: () => import('./api-console/api-console').then((module) => module.ApiConsole),
   },
   {

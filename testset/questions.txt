@@ -1,0 +1,95 @@
+ÜGYFÉLKÉRDÉSEK
+
+30 önálló kérdés; mindegyiket új beszélgetésben érdemes futtatni.
+A kérdések a forrásokhoz hasonló problémákat más részletekkel és megfogalmazással mutatnak be.
+Forrásdokumentumok azonosítói, elvárt válaszelemek és referencia-válaszok: cases.json.
+
+Q01 - Ételrendelés - elmaradt visszatérítés
+A házhoz rendelt ételem ehetetlen volt, ezért rögtön jeleztem a problémát az alkalmazásban. Azt válaszolták, hogy visszaadják az árát, de azóta nem történt érdemi előrelépés az ügyben. Hogyan lehetne elérni, hogy a visszatérítés tényleg megérkezzen?
+
+Q02 - Webáruház - visszaküldött ruházat ára
+Visszaküldtem egy interneten vett kabátot, mert nem lett jó rám. A csomagkövetés szerint a bolt már megkapta, a pénzem viszont még mindig nem érkezett meg. Az ügyfélszolgálattól csak automatikus választ kapok. Mit tudnék tenni ezügyben?
+
+Q03 - Elektromos kerékpár - ismétlődő hiba, alkatrészhiány
+Az elektromos kerékpárom rásegítése nem működik rendesen, pedig egyszer már javították emiatt. Most azt mondják, nem tudják megmondani, mikor lesz hozzá alkatrész. Nem szeretném az egész szezont kivárni. Milyen más megoldást lehetne kérni?
+
+Q04 - Webáruház - aznap lemondott rendelés
+Véletlenül kétszer rendeltem meg ugyanazt a terméket, és az egyiket még a feladás előtt lemondtam. A törlést elfogadták, de a kártyáról levont összeget nem adták vissza. Hogyan tudnám lezárni ezt az ügyet?
+
+Q05 - Piactér - más termék, elérhetetlen partner
+Egy internetes piactéren vásároltam egy terméket, de nem a kiválasztott változat érkezett. Az oldal üzemeltetője azt mondja, keressem az eladót, aki viszont nem reagál. Mit lehet kezdeni azzal, ha a panaszommal csak egymáshoz küldözgetnek?
+
+Q06 - Telefon - több sikertelen javítás
+A telefonom hangszórója javítás után is recseg, és ez már nem az első szervizelése volt. Mire visszakapom, rövid időn belül megint használhatatlan. Lehet ilyenkor a további javítgatás helyett cserét kérni?
+
+Q07 - Porszívó - elhúzódó garanciális csere
+A garanciális porszívóm helyett újat ígértek, de a csere már jó ideje nem halad. Telefonon mindig azt mondják, hogy folyamatban van. Mi állhat egy ilyen elakadás mögött, és mit kellene tisztázni az ügyfélszolgálattal?
+
+Q08 - Számla és garanciajegy hiánya
+Elromlott a neten vásárolt termék, de a garanciális ügyintézéshez kért számlát nem találom. A webshop a megadott adatokból sem tudja előkeresni a vásárlást. Mivel segíthetném még az azonosítást?
+
+Q09 - Visszatérítés - eredeti ár vagy akciós vételár
+Egy leárazott táskánál elfogadták a reklamációmat, de a visszautalt összeg alacsonyabb annál az árnál, amit a termék mellett eredetileg láttam. Hogyan ellenőrizzem, hogy tényleg kevesebbet kaptam-e vissza a kelleténél?
+
+Q10 - Csomagautomata - beragadt ajtó
+A csomagautomatánál nem nyílt ki a rekesz, az átvételi lehetőség viszont eltűnt az alkalmazásból. A rendelésemhez így nem férek hozzá. Megoldható, hogy egy másik átvételi helyen kapjam meg?
+
+Q11 - Utánvét - ismételt fizetési felszólítás
+Már rendeztem a csomag utánvétjét a kapott fizetési linken, de az átvételnél továbbra is tartozást jeleznek. A befizetésről megvan a visszaigazolás, mégsem adják ki a küldeményt. Hogyan lehet ezt tisztázni újabb fizetés nélkül?
+
+Q12 - Csomagautomata - üres rekesz
+Kinyitottam a csomagautomata rekeszét, de nem volt benne semmi, a nyomkövetés mégis sikeres átvételt mutat. Mire ezt kivizsgálják, már nem is lesz szükségem a rendelésre. Ha megtalálják, lehet a kézbesítés helyett visszaküldést és pénzvisszatérítést kérni?
+
+Q13 - Bankkártya - tankolás kétszer látszó terhelése
+Önkiszolgáló kútnál fizettem, és most két ugyanolyan összegű tételt látok a banki alkalmazásban. A benzinkút szerint csak egyszer fizettem nekik. Ki tudja megállapítani, hogy a másik összeggel mi történt?
+
+Q14 - Áruház - polccímke és pénztári ár eltérése
+Egy edénykészlet alatt kedvező árat láttam a polcon, de a pénztárnál más összeg szerepelt. Az üzlet szerint nem ahhoz a termékhez tartozott a címke. Mit érdemes bemutatnom ahhoz, hogy utólag is ellenőrizni tudják a panaszt?
+
+Q15 - Akciós újság - hiányzó termékek
+Kifejezetten az akciós újságban látott termékekért mentem el az áruházba, de a polcuk üres volt, és senki nem tudott segíteni. Érdemes ezt külön jelezni a vevőszolgálaton? Milyen rendezésre volt már példa hasonló helyzetben?
+
+Q16 - Akció - hasonló termékek eltérő kiszerelése
+A reklámújságban egy nagyobb csomag desszertet láttam kedvezményesen, a boltban viszont csak egy hasonló, kisebb kiszerelést találtam. Honnan lehet eldönteni, hogy rosszul hirdették az akciót, vagy két külön termékről van szó?
+
+Q17 - Áruházi visszavétel - matrac vagy fekvőbetét
+Egy áruházban vett vékony ágybetét otthon kipróbálva nagyon kényelmetlen lett. Azt hittem, a matracokra hirdetett kipróbálási lehetőség erre is érvényes, de a vevőszolgálat elutasított. Van különbség a két termék között, és lehet még valamilyen méltányos megoldás?
+
+Q18 - Bútorrendelés - hiányos és duplázott elemek
+A lapra szerelt bútor csomagjából több szükséges elem hiányzik, más darabokból viszont dupla mennyiséget kaptam. Hetek óta nem jutunk előre a pótlással. Felmerülhet a vételár visszaadása, ha így nem tudom használni a bútort?
+
+Q19 - Szállás - eggyel több éjszaka a számlán
+Csak a hazautazás után néztem át a szállás számláját, és úgy tűnik, hosszabb ott-tartózkodást számoltak, mint amennyit ténylegesen foglaltunk. A recepción azt mondják, ezt távozáskor kellett volna jeleznem. Van még esély a számla javítására és a különbözet rendezésére?
+
+Q20 - Előfizetés - lemondás után is számlázott csomag
+Egy ideig ingyen kipróbálható tévécsomagot időben kikapcsoltattam, és vissza is igazolták a kérést. Mégis megjelent a díja a havi számlán. Hogyan lehetne helyrehozni a lemondást és az elszámolást?
+
+Q21 - Hírlevél - sikertelen leiratkozás
+Hiába használom egy webáruház reklámleveleiben a leiratkozó linket, továbbra is kapom az ajánlatokat. Már külön üzenetben is kértem a leállításukat. Ha a gomb nem működik, milyen más módon tudják megszüntetni a küldést?
+
+Q22 - Online bérlet - visszaigazolás és utazási jogosultság
+Kifizettem az interneten a buszbérletet, de nem magát a bérletet kaptam meg, csak egy papírt a vásárlás adataival és azonosítókkal. Elég ezt megmutatnom utazáskor, vagy lehet még valamilyen átvételi teendőm?
+
+Q23 - Vasúti jegy - elhúzódó visszatérítés
+Egy külföldi vonatúthoz fekvőhelyet is foglaltam, aztán családi okból le kellett mondanom az utazást. A visszatérítési kérelmemre régóta nincs érdemi válasz. Ilyenkor előfordulhat, hogy a jóváhagyott visszatérítésből is levonnak valamennyit?
+
+Q24 - Szerviz - vitatott bevizsgálási díj
+Egy kisebb konyhai gépet csak bevizsgálásra vittem be, de az ígért visszahívás elmaradt, később pedig egymásnak ellentmondó díjakat közöltek. Nem kérem a javítást, csak szeretném visszakapni. Volt már olyan, hogy a rossz ügyintézés miatt elengedték a vizsgálat költségét?
+
+Q25 - Táblagép - javítás után új hiba
+A táblagépemet egy hibával küldtem javításra, de visszakapva egy másik funkciója nem működik. Többször is jeleztem a boltnak, mégis ugyanott tartunk. Hogyan lehetne elérni, hogy a szerviz alaposabban megnézze?
+
+Q26 - Webáruház - kifizetett, de nem szállított rendelés
+Előre fizettem egy autókarbantartáshoz szükséges rendelésért, de a bolt az ígért szállítás óta sem jelentkezett. Érdeklődtem, de nem tudom elérni őket. Ha nem tudják beszerezni a termékeket, hogyan rendezhető a kifizetett összeg?
+
+Q27 - Piactér - hibás termékleírás és külön kezelt rendelések
+Ugyanazon a vásárlós oldalon két rendeléssel is gondom van: az egyiket hibás termékleírás miatt visszavették, a másikat ki sem szállították. Egyik után sem látom még a teljes visszatérítést. Hogyan lehet követni, hogy melyik ügyben hol tart a pénz rendezése?
+
+Q28 - Promóció - elfogyott ajándék
+Egy üdítős nyereménygyűjtő akcióban összeszedtük a szükséges kupakokat, de az ajándék mindenhol elfogyott. Ilyenkor maradhat még más beváltási lehetőség, vagy teljesen felesleges volt gyűjteni?
+
+Q29 - Használt laptop - nem megfelelő töltő
+Egy használt laptophoz olyan hálózati adaptert kaptam, aminek a csatlakozója nem illik a gépbe. A bolt a rossz adapter visszaküldéséhez köti a cserét, de én már inkább lezárnám az egész vásárlást. Megoldás lehet a teljes csomag visszavétele a szállítási költség rendezésével?
+
+Q30 - Cipőreklamáció - elutasítás, panaszcsatornák
+Az új nyári cipőm rövid használat után eldeformálódott. Az üzlet szerint én használtam rosszul, ezért elutasították a reklamációt, de ezzel nem értek egyet. Hol tudom hivatalosan kérni a panaszom kivizsgálását?

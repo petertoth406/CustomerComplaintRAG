@@ -1,0 +1,219 @@
+<dialog #dialog aria-labelledby="turn-details-title" (close)="state.set(null)">
+  <header>
+    <h2 id="turn-details-title">A válasz részletei</h2>
+    <div class="header-actions">
+      <button type="button" (click)="downloadAudit()" [disabled]="!state()?.data || exporting()">
+        {{ exporting() ? 'Exportálás...' : 'Audit letöltése (JSON)' }}
+      </button>
+      <form method="dialog"><button type="submit" autofocus>Bezárás</button></form>
+    </div>
+  </header>
+
+  @if (state(); as details) {
+    <div class="content">
+      @if (exportError()) {
+        <p role="alert">{{ exportError() }}</p>
+      }
+      <h3>Eredeti kérdés</h3>
+      <p class="text">{{ details.question }}</p>
+
+      @if (details.loading) {
+        <p role="status">Részletek betöltése…</p>
+      }
+      @if (details.message) {
+        <p role="status">{{ details.message }}</p>
+      }
+
+      @if (details.data; as data) {
+        <h3>Futás adatai</h3>
+        <p class="metadata">Azonosító: {{ data.run_id }}</p>
+        <p class="metadata">
+          Kezdete: {{ data.started_at | date: 'yyyy.MM.dd. HH:mm:ss' }} / Vége:
+          {{ data.completed_at | date: 'yyyy.MM.dd. HH:mm:ss' }}
+        </p>
+        <h3>Átfogalmazott keresőkérdés</h3>
+        <p class="text">{{ data.rewritten_question ?? 'Nem történt átfogalmazás.' }}</p>
+
+        <h3>Keresési találatok</h3>
+        <p class="metadata">
+          {{ data.collection_name }} · {{ data.chunk_config_id }} · {{ data.embedding_model }} ·
+          távolsághatár {{ data.max_distance | number: '1.2-2' }}
+          @if (data.retrieval_top_k !== undefined) {
+            · top {{ data.retrieval_top_k }}
+          }
+        </p>
+        @if (data.chunk_tokenizer_model) {
+          <p class="metadata">
+            Chunkok tokenizálója: {{ data.chunk_tokenizer_model }} ·
+            {{ data.chunk_tokenizer_revision }}
+          </p>
+        }
+        @for (
+          search of [
+            {
+              title: 'Keresés az eredeti kérdéssel',
+              hits: data.direct_hits,
+              visible:
+                data.direct_hits.length > 0 ||
+                data.rewritten_question === null ||
+                data.rewritten_question === details.question,
+            },
+            {
+              title: 'Keresés az átfogalmazott kérdéssel',
+              hits: data.rewritten_hits,
+              visible:
+                data.rewritten_hits.length > 0 ||
+                (data.rewritten_question !== null && data.rewritten_question !== details.question),
+            },
+          ];
+          track search.title
+        ) {
+          @if (search.visible) {
+            <h4>{{ search.title }}</h4>
+            @for (hit of search.hits; track hit.rank) {
+              <details>
+                <summary>
+                  {{ hit.rank }}. {{ hit.chunk_id || hit.document_id }}
+                  <span class="metadata"
+                    >{{ hit.distance | number: '1.3-4' }} ·
+                    {{ outcomes[hit.outcome] ?? hit.outcome }}</span
+                  >
+                  @if (data.context_excluded_document_ids?.includes(hit.document_id)) {
+                    <span class="metadata">· Az előzményszűrés kizárta</span>
+                  }
+                  @if (data.context_excluded_chunk_ids?.includes(hit.chunk_id)) {
+                    <span class="metadata">· Nem fért a kontextuskeretbe</span>
+                  }
+                </summary>
+                <pre>{{ hit.text }}</pre>
+              </details>
+            } @empty {
+              <p class="metadata">Ehhez a kereséshez nem érkezett találat.</p>
+            }
+          }
+        }
+
+        <h3>A válaszhoz átadott forrásrészletek</h3>
+        @for (source of data.sources_in_prompt; track source.id) {
+          <details>
+            <summary>{{ source.id }}. {{ source.chunk_id || source.document_id }}</summary>
+            @if (source.text !== undefined) {
+              <pre>{{ source.text }}</pre>
+            }
+            @for (message of source.messages; track $index) {
+              <h4>{{ message.szerep === 'panaszos' ? 'Panaszos' : 'Cég' }}</h4>
+              <pre>{{ message['szöveg'] }}</pre>
+            }
+            @if (source.source_url) {
+              <p>
+                <a [href]="source.source_url" target="_blank" rel="noopener noreferrer"
+                  >Eredeti forrás</a
+                >
+              </p>
+            }
+          </details>
+        } @empty {
+          <p class="metadata">A válaszhoz nem került forrás a kontextusba.</p>
+        }
+
+        <h3>Ollama-hívások</h3>
+        <p class="metadata">
+          RAG-forduló {{ data.elapsed_ms / 1000 | number: '1.1-2' }} mp
+          @if (data.retried_answer) {
+            · Újrapróbálás történt
+          }
+          @if (data.used_answer_fallback) {
+            · Tartalék válasz készült
+          }
+        </p>
+        @if (!data.model_calls.answer) {
+          <p class="metadata">A végső válasz modellhívás nélkül készült.</p>
+        }
+        @for (stage of stages; track stage.key) {
+          @if (data.model_calls[stage.key]; as call) {
+            <details>
+              <summary>{{ stage.label }} · {{ call.model }}</summary>
+              <dl>
+                <div>
+                  <dt>Kontextuskeret</dt>
+                  <dd>{{ call.options.num_ctx }} token</dd>
+                </div>
+                <div>
+                  <dt>Kimeneti keret</dt>
+                  <dd>{{ call.options.num_predict }} token</dd>
+                </div>
+                <div>
+                  <dt>Becsült bemenet</dt>
+                  <dd>{{ call.metrics.estimated_input_tokens }} token</dd>
+                </div>
+                <div>
+                  <dt>Tényleges bemenet (Ollama)</dt>
+                  <dd>{{ call.metrics.prompt_eval_count ?? '–' }} token</dd>
+                </div>
+                @if (
+                  call.metrics.prompt_token_delta !== undefined &&
+                  call.metrics.prompt_token_delta !== null
+                ) {
+                  <div>
+                    <dt>Tényleges − becsült</dt>
+                    <dd>{{ call.metrics.prompt_token_delta }} token</dd>
+                  </div>
+                }
+                @if (call.metrics.input_budget_tokens !== undefined) {
+                  <div>
+                    <dt>Bemeneti keret</dt>
+                    <dd>{{ call.metrics.input_budget_tokens }} token</dd>
+                  </div>
+                  <div>
+                    <dt>Biztonsági tartalék</dt>
+                    <dd>{{ call.metrics.safety_tokens }} token</dd>
+                  </div>
+                }
+                @if (call.metrics.tokenizer_model) {
+                  <div>
+                    <dt>Generálási tokenizáló</dt>
+                    <dd>
+                      {{ call.metrics.tokenizer_model }} · {{ call.metrics.tokenizer_revision }}
+                    </dd>
+                  </div>
+                }
+                <div>
+                  <dt>Kimenet</dt>
+                  <dd>{{ call.metrics.eval_count ?? '–' }}</dd>
+                </div>
+                @if (call.metrics.total_duration_ns !== null) {
+                  <div>
+                    <dt>Ollama-idő</dt>
+                    <dd>{{ call.metrics.total_duration_ns / 1000000000 | number: '1.1-2' }} mp</dd>
+                  </div>
+                }
+                @if (call.metrics.load_duration_ns !== null) {
+                  <div>
+                    <dt>Modellbetöltés</dt>
+                    <dd>{{ call.metrics.load_duration_ns / 1000000000 | number: '1.1-2' }} mp</dd>
+                  </div>
+                }
+              </dl>
+              @for (message of call.messages; track $index) {
+                <h4>{{ message.role === 'system' ? 'Rendszerprompt' : 'Elküldött kontextus' }}</h4>
+                <pre>{{ message.content }}</pre>
+              }
+              @if (call.response !== undefined) {
+                <h4>A modell nyers válasza</h4>
+                <pre>{{ call.response }}</pre>
+                @if (stage.key === 'answer' && data.marked_source; as source) {
+                  <p>
+                    A modell által megjelölt ügy
+                    <a [href]="source.url" target="_blank" rel="noopener noreferrer">
+                      {{ source.document_id }}
+                    </a>
+                  </p>
+                }
+              }
+            </details>
+          }
+        }
+      }
+    </div>
+  }
+</dialog>

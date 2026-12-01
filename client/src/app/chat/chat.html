@@ -1,0 +1,171 @@
+<main class="chat-page">
+  <header class="chat-heading">
+    <h1>Panaszkezelési chat</h1>
+    <p>Kérdezz a panaszodról. A válasz forrásait a Részletek gombbal nézheted meg.</p>
+  </header>
+
+  <div class="chat-layout">
+    <aside class="history" aria-label="Beszélgetések">
+      <button class="primary" type="button" (click)="newConversation()" [disabled]="busy()">
+        Új beszélgetés
+      </button>
+      <h2>Előzmények</h2>
+      @for (conversation of conversations(); track conversation.id) {
+        @let title = conversation.title || 'Új beszélgetés';
+        @if (editingId() === conversation.id) {
+          <form class="rename-form" (ngSubmit)="renameConversation(conversation.id)">
+            <label for="conversation-title">Beszélgetés neve</label>
+            <input
+              #titleInput
+              id="conversation-title"
+              name="title"
+              [(ngModel)]="renameDraft"
+              [maxlength]="maxTitleLength"
+              [disabled]="busy()"
+              (keydown.escape)="cancelRename()"
+            />
+            <div>
+              <button class="primary" type="submit" [disabled]="busy() || !renameDraft.trim()">
+                Mentés
+              </button>
+              <button type="button" [disabled]="busy()" (click)="cancelRename()">Mégse</button>
+            </div>
+          </form>
+        } @else {
+          <div class="history-row">
+            <button
+              type="button"
+              class="history-item"
+              [title]="title"
+              [attr.aria-current]="active()?.id === conversation.id ? 'true' : null"
+              [disabled]="busy()"
+              (click)="openConversation(conversation.id)"
+            >
+              {{ title }}
+            </button>
+            <button
+              type="button"
+              class="history-action"
+              title="Átnevezés"
+              [attr.aria-label]="'Beszélgetés átnevezése – ' + title"
+              [disabled]="busy()"
+              (click)="startRename(conversation)"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <path d="m14 6 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="history-action delete-action"
+              title="Törlés"
+              [attr.aria-label]="'Beszélgetés törlése – ' + title"
+              [disabled]="busy()"
+              (click)="deleteConversation(conversation)"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7" />
+              </svg>
+            </button>
+          </div>
+        }
+      } @empty {
+        <p class="hint">Még nincs mentett beszélgetés.</p>
+      }
+    </aside>
+
+    <section class="chat-window" aria-label="Aktuális beszélgetés" [attr.aria-busy]="busy()">
+      <div class="configuration">
+        <label for="chunk-config">Keresési konfiguráció</label>
+        <select
+          id="chunk-config"
+          [(ngModel)]="chunkConfigId"
+          [disabled]="busy() || chunkConfigurations().length === 0"
+        >
+          @for (config of chunkConfigurations(); track config.id) {
+            <option [value]="config.id">{{ configurationLabel(config) }}</option>
+          }
+        </select>
+        <p class="hint">A következő kérdéshez használt beállítás. Összehasonlításhoz indíts új beszélgetést.</p>
+      </div>
+      <div #transcript class="transcript" tabindex="0" aria-label="Üzenetek">
+        @if (active(); as conversation) {
+          @for (turn of conversation.turns; track turn.number) {
+            <article class="message question">
+              <strong>Te</strong>
+              <p>{{ turn.question }}</p>
+            </article>
+            <article class="message answer">
+              <strong>Asszisztens</strong>
+              <p>{{ turn.answer }}</p>
+              <button
+                type="button"
+                class="details-button"
+                aria-haspopup="dialog"
+                (click)="openTurnDetails(conversation, turn)"
+              >
+                Részletek
+              </button>
+            </article>
+          } @empty {
+            @if (!pendingQuestion()) {
+              <p class="hint">Írd le röviden, mi történt, és miben kérsz segítséget.</p>
+            }
+          }
+          @if (pendingQuestion(); as question) {
+            <article class="message question">
+              <strong>Te</strong>
+              <p>{{ question }}</p>
+            </article>
+            <p class="hint" role="status">Keresés a korábbi ügyek között, válasz készül…</p>
+          }
+        } @else {
+          <p class="hint">
+            {{ busy() ? 'Betöltés…' : 'Indíts új beszélgetést az első kérdésedhez.' }}
+          </p>
+        }
+      </div>
+
+      @if (error(); as message) {
+        <div class="chat-error" role="alert">
+          {{ message }}
+          @if (message.includes('index')) {
+            <a routerLink="/api-console">API konzol</a>
+          }
+          @if (!active()) {
+            <button type="button" (click)="loadHistory()" [disabled]="busy()">Újrapróbálás</button>
+          }
+        </div>
+      }
+
+      @if (active()) {
+        <form class="composer" (ngSubmit)="send()">
+          <label for="question">Kérdésed</label>
+          <textarea
+            id="question"
+            name="question"
+            rows="3"
+            [maxlength]="maxQuestionLength"
+            [(ngModel)]="draft"
+            [disabled]="busy()"
+          ></textarea>
+          <button class="primary" type="submit" [disabled]="busy() || !draft.trim() || !chunkConfigId">Küldés</button>
+        </form>
+      }
+    </section>
+  </div>
+</main>
+
+<app-chat-turn-details />

@@ -24,12 +24,14 @@ services:
       DEV_MODE: "${DEV_MODE:-false}"
       OLLAMA_BASE_URL: http://ollama:11434
       OLLAMA_EMBEDDING_MODEL: "${OLLAMA_EMBEDDING_MODEL:-bge-m3}"
+      RAG_GENERATION_MODEL: "${RAG_GENERATION_MODEL:-qwen3:4b}"
       EMBEDDING_BATCH_SIZE: "${EMBEDDING_BATCH_SIZE:-32}"
       DEFAULT_CHUNK_CONFIG_ID: "${DEFAULT_CHUNK_CONFIG_ID:-structural_hr_v1}"
       CHROMA_HOST: chromadb
       CHROMA_PORT: "8000"
     volumes:
       - ./:/workspace
+      - ./testset:/app/testset:ro
     depends_on:
       ollama-model-pull:
         condition: service_completed_successfully
@@ -58,9 +60,10 @@ services:
     environment:
       OLLAMA_HOST: http://ollama:11434
       OLLAMA_EMBEDDING_MODEL: "${OLLAMA_EMBEDDING_MODEL:-bge-m3}"
+      RAG_GENERATION_MODEL: "${RAG_GENERATION_MODEL:-qwen3:4b}"
     entrypoint: ["/bin/sh", "-c"]
     command:
-      - 'ollama pull "$${OLLAMA_EMBEDDING_MODEL}"'
+      - 'ollama pull "$${OLLAMA_EMBEDDING_MODEL}" && ollama pull "$${RAG_GENERATION_MODEL}"'
     depends_on:
       ollama:
         condition: service_healthy

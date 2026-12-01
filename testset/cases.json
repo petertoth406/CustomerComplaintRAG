@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "language": "hu",
+  "purpose": "Ügyfélkérdések, elvárt válaszok és a kidolgozásukhoz használt forrásdokumentumok azonosítói.",
+  "cases": [
+    {
+      "id": "Q01",
+      "topic": "Ételrendelés - elmaradt visszatérítés",
+      "question": "A házhoz rendelt ételem ehetetlen volt, ezért rögtön jeleztem a problémát az alkalmazásban. Azt válaszolták, hogy visszaadják az árát, de azóta nem történt érdemi előrelépés az ügyben. Hogyan lehetne elérni, hogy a visszatérítés tényleg megérkezzen?",
+      "expected_answer_points": [
+        "A forrásban a cég intézkedésről számolt be.",
+        "A vásárló később megerősítette a visszautalás megérkezését.",
+        "A forrás nem részletezi az intézkedés menetét vagy kötelező határidejét."
+      ],
+      "reference_answer": "A hasonló Foodora-ügyben a cég a panasz továbbítása után intézkedett, és a vásárló később visszajelezte, hogy megkapta a pénzt. A forrás nem ír le további részletes eljárást vagy határidőt, ezért ebből nem állapítható meg, hogy mikor fog megtörténni a visszautalás.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek:0010"
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "topic": "Webáruház - visszaküldött ruházat ára",
+      "question": "Visszaküldtem egy interneten vett kabátot, mert nem lett jó rám. A csomagkövetés szerint a bolt már megkapta, a pénzem viszont még mindig nem érkezett meg. Az ügyfélszolgálattól csak automatikus választ kapok. Mit tudnék tenni ezügyben?",
+      "expected_answer_points": [
+        "A cég a hasonló ügyben felvette a kapcsolatot a vásárlóval.",
+        "A válasz nem igazolja, hogy a visszatérítés meg is történt.",
+        "Nem adható a forrás alapján biztos visszafizetési időpont."
+      ],
+      "reference_answer": "Az eMAG a hasonló ügyben azt közölte, hogy megtette a szükséges lépéseket és kapcsolatba lépett a vásárlóval. A forrásból nem derül ki, hogy végül mikor fizetett, ezért további ügyintézési részletet vagy biztos kifizetést ebből nem lehet megállapítani.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek:0083"
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "topic": "Elektromos kerékpár - ismétlődő hiba, alkatrészhiány",
+      "question": "Az elektromos kerékpárom rásegítése nem működik rendesen, pedig egyszer már javították emiatt. Most azt mondják, nem tudják megmondani, mikor lesz hozzá alkatrész. Nem szeretném az egész szezont kivárni. Milyen más megoldást lehetne kérni?",
+      "expected_answer_points": [
+        "A hasonló esetben az elektronika javításához szükséges kábel nem volt készleten.",
+        "A cég termékcserét vagy pénzvisszatérítést nevezett meg megoldásként.",
+        "Visszajelzést kért arról, hogy a vevő várna-e az alkatrészre vagy elállna."
+      ],
+      "reference_answer": "A hasonló Decathlon-ügyben a szükséges alkatrész hiánya miatt a cég termékcserét vagy pénzvisszatérítést ajánlott megoldásként. A vásárlótól azt kérte, jelezze, hogy megvárná-e az alkatrészt, vagy inkább az elállást választaná. Ez egy konkrét ügyben tett ajánlat, a te esetedben külön egyeztetés szükséges.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek:0018"
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "topic": "Webáruház - aznap lemondott rendelés",
+      "question": "Véletlenül kétszer rendeltem meg ugyanazt a terméket, és az egyiket még a feladás előtt lemondtam. A törlést elfogadták, de a kártyáról levont összeget nem adták vissza. Hogyan tudnám lezárni ezt az ügyet?",
+      "expected_answer_points": [
+        "A cég a Barion rendszerén keresztül indította el a visszatérítést.",
+        "A vásárló később megerősítette, hogy megérkezett a pénz."
+      ],
+      "reference_answer": "Igen, a hasonló mardon.hu-ügyben a cég jelezte, hogy a Barionon keresztül elindította a visszatérítést. A vásárló később visszajelezte, hogy a pénz megérkezett. Ez a forrás az adott ügy lezárását mutatja, új panaszra nem ígér konkrét határidőt.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek35:0012"
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "topic": "Piactér - más termék, elérhetetlen partner",
+      "question": "Egy internetes piactéren vásároltam egy terméket, de nem a kiválasztott változat érkezett. Az oldal üzemeltetője azt mondja, keressem az eladót, aki viszont nem reagál. Mit lehet kezdeni azzal, ha a panaszommal csak egymáshoz küldözgetnek?",
+      "expected_answer_points": [
+        "A hasonló ügyben a Gruppi jelezte a panaszt a partnernek és sürgette a kapcsolatfelvételt.",
+        "Nem dokumentált a csere, a visszatérítés vagy a számla pótlása.",
+        "A rövid válaszból nem állapítható meg általános felelősségi szabály."
+      ],
+      "reference_answer": "Ebben a hasonló ügyben a Gruppi azt írta, hogy jelezte a partnerének: mielőbb vegye fel a kapcsolatot a vásárlóval. A forrás nem mutatja meg a további megoldást, és nem tisztázza a felelősség megoszlását, ezért nem lehet belőle biztos cserét vagy visszatérítést ígérni.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek33:0227"
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "topic": "Telefon - több sikertelen javítás",
+      "question": "A telefonom hangszórója javítás után is recseg, és ez már nem az első szervizelése volt. Mire visszakapom, rövid időn belül megint használhatatlan. Lehet ilyenkor a további javítgatás helyett cserét kérni?",
+      "expected_answer_points": [
+        "A forrásban a többször javított telefon ügyét készülékcserével rendezték.",
+        "Az egyedi eredményből nem következik automatikusan cserejog minden esetben."
+      ],
+      "reference_answer": "Igen. A forrásban szereplő, többször sikertelenül javított telefon ügyében az Euronics azt jelezte, hogy a készüléket kicserélték. A rövid válasz a konkrét eredményt közli, a csere általános feltételeit nem részletezi.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek24:0059"
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "topic": "Porszívó - elhúzódó garanciális csere",
+      "question": "A garanciális porszívóm helyett újat ígértek, de a csere már jó ideje nem halad. Telefonon mindig azt mondják, hogy folyamatban van. Mi állhat egy ilyen elakadás mögött, és mit kellene tisztázni az ügyfélszolgálattal?",
+      "expected_answer_points": [
+        "A hasonló ügyben a cserefolyamat már elindult.",
+        "A termék készlethiánya miatt állt a folyamat.",
+        "A cég csak várható többhetes késést jelzett, nem biztos teljesítési időpontot."
+      ],
+      "reference_answer": "A hasonló Levoit-ügyben a cég szerint a csere már elindult, de nem volt raktáron a termék. Emiatt még néhány hét várakozással számoltak, és vállalták a vásárló megkeresését. Ez az adott ügy késésének oka; a te igényed állapotát külön kell tisztázni.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek34:0018"
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "topic": "Számla és garanciajegy hiánya",
+      "question": "Elromlott a neten vásárolt termék, de a garanciális ügyintézéshez kért számlát nem találom. A webshop a megadott adatokból sem tudja előkeresni a vásárlást. Mivel segíthetném még az azonosítást?",
+      "expected_answer_points": [
+        "A cég szerint a számla és garanciajegy a csomag külsején volt.",
+        "A megadott adatokkal nem tudták azonosítani a számlát.",
+        "További információt vagy termékfotókat kértek a tisztázáshoz."
+      ],
+      "reference_answer": "A hasonló ügyben a Di Lusso további információt és a termék fotóit kérte az ügy tisztázásához, mert a kapott adatokkal nem tudta azonosítani a számlát. Azt is jelezte, hogy az iratokat a csomag külső felületén szokta elhelyezni. A forrás nem mondja meg, mely további adat lesz biztosan elegendő.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek34:0080"
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "topic": "Visszatérítés - eredeti ár vagy akciós vételár",
+      "question": "Egy leárazott táskánál elfogadták a reklamációmat, de a visszautalt összeg alacsonyabb annál az árnál, amit a termék mellett eredetileg láttam. Hogyan ellenőrizzem, hogy tényleg kevesebbet kaptam-e vissza a kelleténél?",
+      "expected_answer_points": [
+        "A hasonló ügyben az eredeti és a ténylegesen fizetett akciós ár eltérése magyarázta a különbséget.",
+        "A cég szerint a teljes tényleges vételárat visszafizette, ezt számlával igazolta."
+      ],
+      "reference_answer": "A hasonló ecipo.hu-ügyben a cég a ténylegesen kifizetett, akciós vételárat térítette vissza. A magasabb eredeti árhoz képesti különbséget a kedvezmény magyarázta, amit a számlával igazoltak. A saját visszatérítésedet ezért a számlán szereplő fizetett összeggel érdemes összevetni.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek34:0058"
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "topic": "Csomagautomata - beragadt ajtó",
+      "question": "A csomagautomatánál nem nyílt ki a rekesz, az átvételi lehetőség viszont eltűnt az alkalmazásból. A rendelésemhez így nem férek hozzá. Megoldható, hogy egy másik átvételi helyen kapjam meg?",
+      "expected_answer_points": [
+        "A technikus kivette a csomagot az automatából.",
+        "A raktáron keresztül a kiválasztott másik átvételi pontra irányították.",
+        "Értesítést ígértek az átvehetőségről, a vásárló végül megkapta a csomagot."
+      ],
+      "reference_answer": "A hasonló Packeta-ügyben a technikus kivette a csomagot, majd a raktáron keresztül a vásárló által választott új átvételi pontra irányították. A cég értesítést ígért, amikor átvehető lesz, és a vásárló végül jelezte, hogy megkapta. Az ott jelzett szállítási idő csak arra az ügyre vonatkozott.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek34:0007"
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "topic": "Utánvét - ismételt fizetési felszólítás",
+      "question": "Már rendeztem a csomag utánvétjét a kapott fizetési linken, de az átvételnél továbbra is tartozást jeleznek. A befizetésről megvan a visszaigazolás, mégsem adják ki a küldeményt. Hogyan lehet ezt tisztázni újabb fizetés nélkül?",
+      "expected_answer_points": [
+        "A DPD vizsgálat megkezdését és visszajelzést ígért.",
+        "A forrás nem tartalmazza a vizsgálat eredményét vagy a fizetési hiba rendezését.",
+        "Nem állítható, hogy már visszafizettek vagy kézbesítettek."
+      ],
+      "reference_answer": "A hasonló DPD-panaszra a cég azt válaszolta, hogy megkezdi a kivizsgálást és visszajelez. A forrásban nincs benne a vizsgálat eredménye, így ebből nem derül ki, mi okozta az ismételt fizetési kérést, vagy hogyan adták át végül a csomagot.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek35:0056"
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "topic": "Csomagautomata - üres rekesz",
+      "question": "Kinyitottam a csomagautomata rekeszét, de nem volt benne semmi, a nyomkövetés mégis sikeres átvételt mutat. Mire ezt kivizsgálják, már nem is lesz szükségem a rendelésre. Ha megtalálják, lehet a kézbesítés helyett visszaküldést és pénzvisszatérítést kérni?",
+      "expected_answer_points": [
+        "A hasonló esetben előkerült a csomag.",
+        "A vásárló szerint kiszállítást vagy a forgalmazóhoz visszaküldést ajánlottak fel.",
+        "A visszaküldés után a forgalmazótól kellett kérni a pénzt; nem a futár azonnali visszafizetéséről volt szó.",
+        "Az alternatívákról a vásárló későbbi beszámolója tájékoztat."
+      ],
+      "reference_answer": "A hasonló ügyben a vásárló beszámolója szerint a csomag előkerült. Felajánlották a kiszállítást vagy a forgalmazóhoz való visszaküldést; az utóbbi esetben a pénzt a forgalmazótól kellett kérnie. Ez nem jelenti azt, hogy a futárszolgálat közvetlenül visszafizette az összeget.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek33:0171"
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "topic": "Bankkártya - tankolás kétszer látszó terhelése",
+      "question": "Önkiszolgáló kútnál fizettem, és most két ugyanolyan összegű tételt látok a banki alkalmazásban. A benzinkút szerint csak egyszer fizettem nekik. Ki tudja megállapítani, hogy a másik összeggel mi történt?",
+      "expected_answer_points": [
+        "Az Auchan a hasonló esetben csak egy beérkezett tranzakciót talált.",
+        "A zárolás és feloldás tisztázására a számlavezető bank megkeresését kérte."
+      ],
+      "reference_answer": "A hasonló ügyben az Auchan csak egy beérkezett fizetést talált. Azt kérte, hogy a vásárló a számlavezető bankjánál tisztázza az összegek zárolását és feloldását. Ebből a forrásból nem igazolható tényleges dupla kereskedői terhelés; a két tétel jellegét a bankkal kell tisztázni.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek24:0015"
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "topic": "Áruház - polccímke és pénztári ár eltérése",
+      "question": "Egy edénykészlet alatt kedvező árat láttam a polcon, de a pénztárnál más összeg szerepelt. Az üzlet szerint nem ahhoz a termékhez tartozott a címke. Mit érdemes bemutatnom ahhoz, hogy utólag is ellenőrizni tudják a panaszt?",
+      "expected_answer_points": [
+        "A cég szerint a hasonló esetben más termék olcsóbb címkéje elé került a játék.",
+        "Blokk hiányában nem tudták ellenőrizni az ártörténetet.",
+        "A vevőt a blokkal együtt várták vissza az ismételt vizsgálathoz."
+      ],
+      "reference_answer": "A hasonló Tesco-ügyben a blokkot kérték az ismételt ellenőrzéshez, mert nélküle nem tudták visszanézni az ártörténetet. A cég szerint ott másik termék olcsóbb címkéje elé került a játék. A forrás ezért nem igazol automatikus visszatérítést minden ilyen helyzetben.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek24:0031"
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "topic": "Akciós újság - hiányzó termékek",
+      "question": "Kifejezetten az akciós újságban látott termékekért mentem el az áruházba, de a polcuk üres volt, és senki nem tudott segíteni. Érdemes ezt külön jelezni a vevőszolgálaton? Milyen rendezésre volt már példa hasonló helyzetben?",
+      "expected_answer_points": [
+        "A hasonló ügyben emberi mulasztás miatt nem kerültek ki a termékek az eladótérbe.",
+        "A hiányt pótolták.",
+        "Egy-egy ingyenes csomagot, nagyobb mennyiségre az akkori akciós árat ajánlották, vevőszolgálati ügyintézéssel."
+      ],
+      "reference_answer": "A hasonló Auchan-ügyben kiderült, hogy mulasztásból nem tették ki a termékeket, és ezt pótolták. A vásárlónak egy-egy csomagot ingyen ajánlottak fel, nagyobb mennyiséget pedig az akkori akciós áron, a vevőszolgálaton intézve. Ez egyedi rendezés volt, nem minden készlethiányra szóló ígéret.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek20:0038"
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "topic": "Akció - hasonló termékek eltérő kiszerelése",
+      "question": "A reklámújságban egy nagyobb csomag desszertet láttam kedvezményesen, a boltban viszont csak egy hasonló, kisebb kiszerelést találtam. Honnan lehet eldönteni, hogy rosszul hirdették az akciót, vagy két külön termékről van szó?",
+      "expected_answer_points": [
+        "Az akció az öt darabos Kinder tejszeletre vonatkozott.",
+        "A négy darabos Kinder Pingui másik termék volt és nem szerepelt abban az akcióban.",
+        "Nem bizonyított általános megtévesztés vagy visszatérítési igény."
+      ],
+      "reference_answer": "A hasonló panaszban a SPAR azt tisztázta, hogy az akciós termék az öt darabos Kinder tejszelet volt. A négy darabos Pingui külön termék, amely nem szerepelt abban az akcióban. A forrás tehát két hasonló termék és kiszerelés összekeveréséről szóló magyarázatot tartalmaz.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek25:0043"
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "topic": "Áruházi visszavétel - matrac vagy fekvőbetét",
+      "question": "Egy áruházban vett vékony ágybetét otthon kipróbálva nagyon kényelmetlen lett. Azt hittem, a matracokra hirdetett kipróbálási lehetőség erre is érvényes, de a vevőszolgálat elutasított. Van különbség a két termék között, és lehet még valamilyen méltányos megoldás?",
+      "expected_answer_points": [
+        "A forrás külön kezeli a matracot és a fekvőbetétet.",
+        "A történeti ügyben a matracpróba nem vonatkozott a fekvőbetétre.",
+        "Méltányosságból a teljes vételárat IKEA jóváíró kártyán ajánlották fel.",
+        "Ez nem készpénzes visszafizetés vagy mindenkire érvényes aktuális feltétel."
+      ],
+      "reference_answer": "Ebben a korábbi ügyben az IKEA szerint a matracpróba nem vonatkozott a fekvőbetétre, de méltányosságból a teljes vételár jóváírását ajánlotta fel IKEA-kártyán. Ez nem készpénzes visszafizetés volt, és nem bizonyítja, hogy ma minden hasonló vásárlásra ugyanaz az ajánlat jár.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek26:0013"
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "topic": "Bútorrendelés - hiányos és duplázott elemek",
+      "question": "A lapra szerelt bútor csomagjából több szükséges elem hiányzik, más darabokból viszont dupla mennyiséget kaptam. Hetek óta nem jutunk előre a pótlással. Felmerülhet a vételár visszaadása, ha így nem tudom használni a bútort?",
+      "expected_answer_points": [
+        "A hasonló, két azonos csomaggal érkezett szekrény ügyében a cég visszautalta a vételárat.",
+        "A vásárló ezt később megerősítette.",
+        "A forrásban szereplő rövid válaszból nem állapítható meg általános visszavételi folyamat."
+      ],
+      "reference_answer": "A hasonló Veneti-ügy végén a cég a vételár visszautalását közölte, amit a vásárló is megerősített. A forrás nem részletezi teljesen a visszavétel és elszámolás menetét, ezért az adott eredményen túl nem lehet belőle általános eljárást levezetni.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek34:0112"
+        }
+      ]
+    },
+    {
+      "id": "Q19",
+      "topic": "Szállás - eggyel több éjszaka a számlán",
+      "question": "Csak a hazautazás után néztem át a szállás számláját, és úgy tűnik, hosszabb ott-tartózkodást számoltak, mint amennyit ténylegesen foglaltunk. A recepción azt mondják, ezt távozáskor kellett volna jeleznem. Van még esély a számla javítására és a különbözet rendezésére?",
+      "expected_answer_points": [
+        "A könyvelés ellenőrzése jogosnak találta a panaszt: egy plusz éjszaka maradt a számlán.",
+        "A cég kapcsolatfelvételt vállalt.",
+        "A vásárló szerint a szállásdíj SZÉP-kártyás, az idegenforgalmi adó bankkártyás visszatérítését ígérték.",
+        "A vásárló visszatérítési ígéretről, nem már beérkezett összegről számolt be."
+      ],
+      "reference_answer": "A hasonló ügyben a kemping könyvelése ellenőrizte a számlát és elismerte a plusz éjszakát. A vásárló későbbi beszámolója szerint a szállásdíjat SZÉP-kártyára, az idegenforgalmi adót bankkártyára tervezték visszatéríteni. A forrás az egyeztetett rendezést igazolja, a pénz megérkezését nem.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek34:0356"
+        }
+      ]
+    },
+    {
+      "id": "Q20",
+      "topic": "Előfizetés - lemondás után is számlázott csomag",
+      "question": "Egy ideig ingyen kipróbálható tévécsomagot időben kikapcsoltattam, és vissza is igazolták a kérést. Mégis megjelent a díja a havi számlán. Hogyan lehetne helyrehozni a lemondást és az elszámolást?",
+      "expected_answer_points": [
+        "A UPC egy adminisztrációs hiba miatt elakadt lemondási folyamatot ismert el.",
+        "Visszamenőleg rögzítették a lemondást.",
+        "A tévesen terhelt díjat jóváírták; a következő számlán vált láthatóvá.",
+        "Ez számlajóváírás volt, nem dokumentált készpénzes visszafizetés."
+      ],
+      "reference_answer": "A korábbi UPC-ügyben adminisztrációs hiba miatt elakadt a lemondás. Ezt visszamenőleg rögzítették, a téves díjat pedig jóváírták az előfizető egyenlegén. A cég szerint a korrekció a következő számlán vált láthatóvá.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek24:0105"
+        }
+      ]
+    },
+    {
+      "id": "Q21",
+      "topic": "Hírlevél - sikertelen leiratkozás",
+      "question": "Hiába használom egy webáruház reklámleveleiben a leiratkozó linket, továbbra is kapom az ajánlatokat. Már külön üzenetben is kértem a leállításukat. Ha a gomb nem működik, milyen más módon tudják megszüntetni a küldést?",
+      "expected_answer_points": [
+        "A cég az érintett e-mail-címet törölte a hírlevélküldésből.",
+        "Megkezdte a hibás leiratkozási folyamat vizsgálatát.",
+        "A hírlevéllistáról törlés nem bizonyítja minden ügyféladat törlését."
+      ],
+      "reference_answer": "A hasonló Deichmann-ügyben egy munkatárs törölte az érintett címet a hírlevélküldésből, és megkezdték annak vizsgálatát, miért nem működött a leiratkozás. A válasz a hírlevél megszüntetéséről szól, nem az összes vásárlói adat törléséről.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek34:0046"
+        }
+      ]
+    },
+    {
+      "id": "Q22",
+      "topic": "Online bérlet - visszaigazolás és utazási jogosultság",
+      "question": "Kifizettem az interneten a buszbérletet, de nem magát a bérletet kaptam meg, csak egy papírt a vásárlás adataival és azonosítókkal. Elég ezt megmutatnom utazáskor, vagy lehet még valamilyen átvételi teendőm?",
+      "expected_answer_points": [
+        "A történeti ügyben a visszaigazolás önmagában nem jogosított utazásra.",
+        "A PDF-ben levő bérletjegyzékkel pénztárnál vagy bérletnyomtató automatánál kellett átvenni a bérletet.",
+        "A leírt rendszer speciális papír miatt nem biztosított otthoni nyomtatást."
+      ],
+      "reference_answer": "A forrásban leírt korábbi Volán-rendszerben a visszaigazolás nem jogosított utazásra. Az e-mail PDF-mellékletében kapott jegyzékkel elővételi pénztárat vagy bérletnyomtató automatát kellett felkeresni. Ez történeti eljárás: ebből nem állapítható meg, hogy a mostani bérletre ugyanez vonatkozik-e.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek26:0020"
+        }
+      ]
+    },
+    {
+      "id": "Q23",
+      "topic": "Vasúti jegy - elhúzódó visszatérítés",
+      "question": "Egy külföldi vonatúthoz fekvőhelyet is foglaltam, aztán családi okból le kellett mondanom az utazást. A visszatérítési kérelmemre régóta nincs érdemi válasz. Ilyenkor előfordulhat, hogy a jóváhagyott visszatérítésből is levonnak valamennyit?",
+      "expected_answer_points": [
+        "A cég adminisztrációs hibát ismert el a megválaszolatlan kérelemnél.",
+        "Az adott, nem vasúthibás esetben kezelési költséget vont le.",
+        "A vásárlásnál használt bankszámlára vállalta a visszautalást.",
+        "A kezelési költség feltételeit nem szabad minden jelenlegi jegyre kiterjeszteni."
+      ],
+      "reference_answer": "A hasonló ügyben a MÁV-Start adminisztrációs hibát ismert el, és a fekvőhelyjegy árának visszatérítését vállalta kezelési költség levonásával, a vásárlásnál használt bankszámlára. Az adott ügyben tehát nem a teljes árat térítették vissza; ebből más jegyek mai feltételei nem állapíthatók meg.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek26:0027"
+        }
+      ]
+    },
+    {
+      "id": "Q24",
+      "topic": "Szerviz - vitatott bevizsgálási díj",
+      "question": "Egy kisebb konyhai gépet csak bevizsgálásra vittem be, de az ígért visszahívás elmaradt, később pedig egymásnak ellentmondó díjakat közöltek. Nem kérem a javítást, csak szeretném visszakapni. Volt már olyan, hogy a rossz ügyintézés miatt elengedték a vizsgálat költségét?",
+      "expected_answer_points": [
+        "A szerviz elismerte az elhúzódó ügyintézést és az elmaradt választ.",
+        "Jogosnak találta a konkrét panaszt és elengedte a bevizsgálási díjat.",
+        "A terméket díjmentesen, javítatlanul lehetett elvinni; nem ingyenes javítást ajánlott."
+      ],
+      "reference_answer": "A hasonló Szellemkép-ügyben a szerviz jogosnak találta a panaszt, elengedte a bevizsgálási díjat, és lehetővé tette a készülék térítésmentes elvitelét. Ez nem ingyenes javítás volt: az ügy a javítatlan készülék visszaadásáról és a díj elengedéséről szólt.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek26:0029"
+        }
+      ]
+    },
+    {
+      "id": "Q25",
+      "topic": "Táblagép - javítás után új hiba",
+      "question": "A táblagépemet egy hibával küldtem javításra, de visszakapva egy másik funkciója nem működik. Többször is jeleztem a boltnak, mégis ugyanott tartunk. Hogyan lehetne elérni, hogy a szerviz alaposabban megnézze?",
+      "expected_answer_points": [
+        "Az eMAG a szervizzel vette fel a kapcsolatot és alaposabb vizsgálatot kért.",
+        "A rövid válasz nem dokumentál készülékcserét vagy visszatérítést."
+      ],
+      "reference_answer": "A hasonló táblagépes ügyben az eMAG azt közölte, hogy felvette a kapcsolatot a szervizzel, és alaposabb vizsgálatot kért. A forrás nem ír készülékcseréről, ezért abból nem lehet azt állítani, hogy rögtön kicserélték a tabletet.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek26:0006"
+        }
+      ]
+    },
+    {
+      "id": "Q26",
+      "topic": "Webáruház - kifizetett, de nem szállított rendelés",
+      "question": "Előre fizettem egy autókarbantartáshoz szükséges rendelésért, de a bolt az ígért szállítás óta sem jelentkezett. Érdeklődtem, de nem tudom elérni őket. Ha nem tudják beszerezni a termékeket, hogyan rendezhető a kifizetett összeg?",
+      "expected_answer_points": [
+        "A cég MOTUL-készlethiánnyal indokolta a késést.",
+        "A korábbi levelek elmaradt megválaszolását ügyfélszolgálati túlterheltséggel magyarázta.",
+        "Barionon keresztül elindított visszatérítést közölt, nem igazolta a pénz megérkezését."
+      ],
+      "reference_answer": "A hasonló FilterABC-ügyben a cég MOTUL-készlethiányra hivatkozott, a megválaszolatlan leveleket pedig túlterheltséggel magyarázta. Azt közölte, hogy az előre kifizetett összeg visszatérítését elindította a Barion rendszerén keresztül. A pénz tényleges megérkezéséről ebben a forrásban nincs visszajelzés.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek:0042"
+        }
+      ]
+    },
+    {
+      "id": "Q27",
+      "topic": "Piactér - hibás termékleírás és külön kezelt rendelések",
+      "question": "Ugyanazon a vásárlós oldalon két rendeléssel is gondom van: az egyiket hibás termékleírás miatt visszavették, a másikat ki sem szállították. Egyik után sem látom még a teljes visszatérítést. Hogyan lehet követni, hogy melyik ügyben hol tart a pénz rendezése?",
+      "expected_answer_points": [
+        "A válasz két termék visszatérítését eltérő állapotban írta le.",
+        "A zuhanytermék árának visszautalását már megtették.",
+        "Az ágynemű készlethiány miatt nem volt szállítható; annak visszatérítését későbbre ígérték.",
+        "Nem állítható, hogy mindkét visszatérítés már befejeződött."
+      ],
+      "reference_answer": "A hasonló ügyben a Gruppi két külön állapotot jelzett: a zuhanytermék vételárát már visszautalta, az ágyneműét pedig az adott hétre ígérte, mert a partner készlethiány miatt nem tudott szállítani. A válasz tehát nem igazolja, hogy akkorra mindkét összeget visszafizették.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek25:0050"
+        }
+      ]
+    },
+    {
+      "id": "Q28",
+      "topic": "Promóció - elfogyott ajándék",
+      "question": "Egy üdítős nyereménygyűjtő akcióban összeszedtük a szükséges kupakokat, de az ajándék mindenhol elfogyott. Ilyenkor maradhat még más beváltási lehetőség, vagy teljesen felesleges volt gyűjteni?",
+      "expected_answer_points": [
+        "A történeti promócióban a labdák elfogytak, a cég a készlet erejéig tartó akcióra hivatkozott.",
+        "Az akció végéig más ajándékokra, dobozos Pepsire vagy chipsre lehetett beváltani a kupakokat.",
+        "Külön ügyfélszolgálatot jelöltek meg; a maszkolt kapcsolat helyére nem szabad elérhetőséget kitalálni.",
+        "A régi felajánlás nem jelenlegi promóciós lehetőség."
+      ],
+      "reference_answer": "A korábbi Pepsi-akcióban a cég jelezte, hogy a labdák elfogytak, de az akció végéig más ajándékokra, dobozos Pepsire vagy chipsre is be lehetett váltani a kupakokat. Külön ügyfélszolgálatot is megjelölt. Ez az akkori akció ajánlata volt, nem ma is érvényes beváltási lehetőség.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek24:0004"
+        }
+      ]
+    },
+    {
+      "id": "Q29",
+      "topic": "Használt laptop - nem megfelelő töltő",
+      "question": "Egy használt laptophoz olyan hálózati adaptert kaptam, aminek a csatlakozója nem illik a gépbe. A bolt a rossz adapter visszaküldéséhez köti a cserét, de én már inkább lezárnám az egész vásárlást. Megoldás lehet a teljes csomag visszavétele a szállítási költség rendezésével?",
+      "expected_answer_points": [
+        "A kereskedő töltőcserét és a feladási díj megtérítését állította.",
+        "Alternatívaként a teljes termék és töltő visszavételét, előre fizetett visszaküldési költséget, majd vételár-visszafizetést ajánlott.",
+        "A futárrendeléssel kapcsolatos kereskedői állítás nem tekinthető igazolt általános jogi tilalomnak."
+      ],
+      "reference_answer": "A hasonló ügyben a kereskedő a töltő cseréje mellett a teljes laptop és töltő visszavételét is felajánlotta: a visszaküldés költségét előre, majd a vételárat fizette volna ki. Ez a kereskedő konkrét ajánlata. A levelében szereplő, futárrendelésre vonatkozó állításból nem következik általános jogi tilalom.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek34:0091"
+        }
+      ]
+    },
+    {
+      "id": "Q30",
+      "topic": "Cipőreklamáció - elutasítás, panaszcsatornák",
+      "question": "Az új nyári cipőm rövid használat után eldeformálódott. Az üzlet szerint én használtam rosszul, ezért elutasították a reklamációt, de ezzel nem értek egyet. Hol tudom hivatalosan kérni a panaszom kivizsgálását?",
+      "expected_answer_points": [
+        "A cég üzleti vagy ügyfélszolgálati kapcsolatfelvételt, e-mailt, telefont és vásárlók könyvét nevezett meg.",
+        "A válasz nem bírálta el érdemben a papucs hibáját.",
+        "Nem bizonyított sem a hibás használat, sem a megalapozott visszatérítési igény a rövid válaszból."
+      ],
+      "reference_answer": "A hasonló ügyben a Deichmann az üzletét vagy ügyfélszolgálatát, e-mailes vagy telefonos megkeresést, illetve a vásárlók könyvét jelölte meg panaszcsatornaként. Arra viszont nem adott érdemi választ, hogy a papucs hibás volt-e. A forrás alapján ezért a reklamáció megalapozottsága nem dönthető el.",
+      "source_documents": [
+        {
+          "document_id": "complaint:levelek34:0302"
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from app.models.chunk import Chunk
+from app.models.chunk import Chunk, make_chunk_id
 from app.schemas.chunking import ChunkConfig
 from app.services.tokenizer_service import TokenizedText, TokenizerService
 
@@ -84,7 +84,7 @@ class ChunkingService:
             for chunk_index, span in enumerate(spans, start=1):
                 chunks.append(
                     Chunk(
-                        chunk_id=f"{document_id}:{config.id}:{chunk_index:04d}",
+                        chunk_id=make_chunk_id(document_id, config.id, chunk_index),
                         document_id=document_id,
                         chunk_config_id=config.id,
                         strategy=config.strategy,
